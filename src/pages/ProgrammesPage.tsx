@@ -1,5 +1,7 @@
 import { getOctoberCourse } from "@/data/coursesOctober";
 import { cloudGroupedCourses, cloudGroupLabelKey } from "@/data/programmesCloudGroups";
+import { quantumCourse, quantumTrack, localizeQuantumCourse } from "@/data/coursesQuantum";
+import { Button } from "@/components/ui/button";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
@@ -30,6 +32,7 @@ type Course = {
   comingSoon?: boolean;
   isSubItem?: boolean;
   unclickable?: boolean;
+  isNew?: boolean;
   /** Optional subgroup heading rendered above this entry. */
   group?: string;
 };
@@ -42,10 +45,11 @@ type Category = {
   image: string;
   courses: Course[];
   categoryHref?: string;
+  isNew?: boolean;
 };
 
 const ProgrammesPage = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const ct = (key: string) => key === "buildOpTools" ? getOctoberCourse("build-operational-tools-ai-coding-agents")?.title || t(`courses.${key}.title`) : t(`courses.${key}.title`);
 
   // Cloud and DevOps entries carry a heading on the first course of each subgroup.
@@ -210,6 +214,14 @@ const ProgrammesPage = () => {
       ],
     },
     {
+      id: quantumTrack.id,
+      title: t(quantumTrack.titleKey),
+      description: t(quantumTrack.descriptionKey),
+      image: quantumCourse.heroImage,
+      isNew: true,
+      courses: [{ name: localizeQuantumCourse(quantumCourse, i18n.resolvedLanguage || i18n.language).title, slug: quantumCourse.slug, isNew: true }],
+    },
+    {
       id: "cloud-ai-stack",
       title: t("programmes.cloudAiStackTitle"),
       description: t("programmes.cloudAiStackDesc"),
@@ -304,6 +316,7 @@ const ProgrammesPage = () => {
               </span>
             )}
           </span>
+          {course.isNew && <span className="inline-block mt-2 text-xs font-semibold bg-accent text-accent-foreground rounded-sm px-2 py-0.5">{t("quantum.new")}</span>}
           {course.partnerNote && (
             <span className="block text-xs mt-0.5 text-muted-foreground">
               {course.partnerNote}
@@ -367,11 +380,12 @@ const ProgrammesPage = () => {
               {programCategories.map((cat, idx) => {
                 const active = activeId === cat.id;
                 return (
-                  <button
+                  <Button
+                    variant="ghost"
                     key={cat.id}
                     onClick={() => handleJump(cat.id)}
                     title={cat.title}
-                    className={`group flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-left transition-colors min-w-0 ${
+                    className={`group flex justify-start items-center gap-1.5 min-h-10 h-auto px-2.5 py-1.5 rounded-sm text-left transition-colors min-w-0 ${
                       active
                         ? "text-foreground bg-secondary/60"
                         : "text-muted-foreground hover:text-foreground"
@@ -380,10 +394,11 @@ const ProgrammesPage = () => {
                     <span className={`font-mono text-[10px] tracking-widest flex-shrink-0 ${active ? "text-accent" : "text-muted-foreground/70"}`}>
                       {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <span className="font-body text-xs md:text-[13px] font-medium leading-tight truncate">
+                    <span className="font-body text-xs md:text-[13px] font-medium leading-tight whitespace-normal">
                       {cat.title}
                     </span>
-                  </button>
+                    {cat.isNew && <span className="text-[9px] shrink-0 font-semibold text-foreground bg-accent px-1 rounded-sm">{t("quantum.new")}</span>}
+                  </Button>
                 );
               })}
             </div>
@@ -445,6 +460,7 @@ const ProgrammesPage = () => {
                     <h2 className="font-heading text-2xl md:text-3xl lg:text-[34px] font-bold text-foreground leading-tight tracking-tight mb-3">
                       {cat.title}
                     </h2>
+                    {cat.isNew && <p className="text-xs text-foreground font-semibold mb-3 flex flex-wrap gap-3"><span className="bg-accent text-accent-foreground px-2 py-1 rounded-sm">{t("quantum.newArea")}</span><span className="py-1">{t("quantum.duration")}</span></p>}
 
                     <p className="font-body text-sm md:text-base text-muted-foreground leading-relaxed mb-5 max-w-xl">
                       {cat.description}

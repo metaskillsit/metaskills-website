@@ -1,4 +1,11 @@
 {
+  "quantum": {
+    "title": "An ninh & Khả năng Chống chịu Lượng tử",
+    "description": "Mật mã hậu lượng tử, sự sẵn sàng chuyển đổi và khả năng chống chịu của tổ chức—từ thực hành an ninh CNTT đến lộ trình tùy chỉnh cho ngành tài chính.",
+    "new": "MỚI",
+    "newArea": "LĨNH VỰC KHÓA HỌC MỚI",
+    "duration": "Cốt lõi 2 ngày · Mở rộng tùy chỉnh tùy chọn"
+  },
   "nav": {
     "about": "Giới thiệu",
     "programmes": "Chương trình",

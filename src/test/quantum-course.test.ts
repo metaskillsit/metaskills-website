@@ -1,0 +1,32 @@
+import { describe, expect, it } from "vitest";
+import { courses, getCourseBySlug } from "@/data/courses";
+import { quantumCourse, localizeQuantumCourse } from "@/data/coursesQuantum";
+import { getCourseSchedule } from "@/data/courseSchedule";
+
+describe("Unified quantum programme", () => {
+  it("has one course rather than separate listings for the two documents", () => {
+    expect(courses.filter(course => course.slug === quantumCourse.slug)).toHaveLength(1);
+    expect(getCourseBySlug(quantumCourse.slug)).toBe(quantumCourse);
+  });
+  it("keeps the two-day core separate from the optional four-week extension", () => {
+    expect(quantumCourse.schedule.filter(section => section.day.startsWith("Day 1"))).toHaveLength(2);
+    expect(quantumCourse.schedule.filter(section => section.day.startsWith("Day 2"))).toHaveLength(2);
+    const extension = quantumCourse.schedule[4];
+    expect(extension.day).toContain("Optional bespoke extension");
+    expect(extension.items[0]).toContain("at least four weeks");
+    expect(extension.items[0]).toContain("30–45 participants");
+  });
+  it("does not invent fees, intake dates or confirmed partnerships", () => {
+    expect(quantumCourse.feeBreakdown).toBeUndefined();
+    expect(quantumCourse.nextRunDate).toBe("");
+    expect(getCourseSchedule(quantumCourse.slug)).toEqual([]);
+    expect(quantumCourse.jointlyOfferedBy).toBeUndefined();
+    expect(quantumCourse.schedule[4].items[5]).toContain("not included or guaranteed");
+  });
+  it.each(["en", "zh", "vi"])("preserves the complete curriculum in %s", language => {
+    const course = localizeQuantumCourse(quantumCourse, language);
+    expect(course.schedule.map(section => section.items.length)).toEqual([2, 2, 2, 2, 6]);
+    expect(course.objectives).toHaveLength(6);
+    expect(course.prerequisites).toHaveLength(2);
+  });
+});

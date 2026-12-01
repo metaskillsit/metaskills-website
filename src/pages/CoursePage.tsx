@@ -20,6 +20,7 @@ import CoursePastRuns from "@/components/course/CoursePastRuns";
 import CourseSchedule from "@/components/course/CourseSchedule";
 import CoursePastClients from "@/components/course/CoursePastClients";
 import CoachingCourseContent from "@/components/course/CoachingCourseContent";
+import { localizeQuantumCourse, quantumCourse } from "@/data/coursesQuantum";
 
 
 const CoursePageContent = ({ slug }: { slug: string }) => {
@@ -61,8 +62,9 @@ const categorySlugs: Record<string, string> = {
   "FinOps": "finops",
 };
 
-const CoursePageInner = ({ course, categoryImages, pastRuns, courseSchedule, relatedCourses }: any) => {
-  const { t } = useTranslation();
+const CoursePageInner = ({ course: baseCourse, categoryImages, pastRuns, courseSchedule, relatedCourses }: any) => {
+  const { t, i18n } = useTranslation();
+  const course = localizeQuantumCourse(baseCourse, i18n.resolvedLanguage || i18n.language);
   const ct = useCourseTranslation(course);
   const isNew = pastRuns.length === 0;
   const categorySlug = categorySlugs[course.category];
@@ -108,7 +110,7 @@ const CoursePageInner = ({ course, categoryImages, pastRuns, courseSchedule, rel
 
   return (
     <div className="min-h-screen bg-background">
-      {course.feeBreakdown && <Helmet>
+      {(course.feeBreakdown || course.slug === quantumCourse.slug) && <Helmet>
         <title>{course.seoTitle}</title>
         <meta name="description" content={course.seoDescription} />
         <link rel="canonical" href={canonicalUrl} />
@@ -116,7 +118,8 @@ const CoursePageInner = ({ course, categoryImages, pastRuns, courseSchedule, rel
         <meta property="og:description" content={course.seoDescription} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonicalUrl} />
-        <script type="application/ld+json">{JSON.stringify({ "@context": "https://schema.org", "@type": "Course", name: course.title, description: course.whyAttend, provider: { "@type": "Organization", name: "Metaskills Institute" }, offers: course.feeBreakdown.optionalExams ? [{ "@type": "Offer", name: "Course only", price: course.feeBreakdown.training, priceCurrency: "SGD", url: canonicalUrl }, { "@type": "Offer", name: "Course with all five optional exams", price: course.feeBreakdown.total, priceCurrency: "SGD", url: canonicalUrl }] : { "@type": "Offer", price: course.feeBreakdown.total, priceCurrency: "SGD", url: canonicalUrl } })}</script>
+        <meta name="twitter:card" content="summary_large_image" />
+        <script type="application/ld+json">{JSON.stringify({ "@context": "https://schema.org", "@type": "Course", name: course.title, description: course.whyAttend, provider: { "@type": "Organization", name: "Metaskills Institute" }, ...(course.feeBreakdown ? { offers: course.feeBreakdown.optionalExams ? [{ "@type": "Offer", name: "Course only", price: course.feeBreakdown.training, priceCurrency: "SGD", url: canonicalUrl }, { "@type": "Offer", name: "Course with all five optional exams", price: course.feeBreakdown.total, priceCurrency: "SGD", url: canonicalUrl }] : { "@type": "Offer", price: course.feeBreakdown.total, priceCurrency: "SGD", url: canonicalUrl } } : {}) })}</script>
       </Helmet>}
       <Navbar />
       <main className="pt-20 md:pt-[90px]">
@@ -152,7 +155,7 @@ const CoursePageInner = ({ course, categoryImages, pastRuns, courseSchedule, rel
               <Clock className="w-4 h-4 text-primary" />
               <span>{ct.duration || t("coursePage.defaultDuration")}</span>
             </div>
-            {!course.reviewPreview && !course.feeBreakdown && <div className="flex items-center gap-2">
+            {!course.reviewPreview && !course.feeBreakdown && course.slug !== quantumCourse.slug && <div className="flex items-center gap-2">
               <Users className="w-4 h-4 text-primary" />
               <span>{t("coursePage.keyInfoFaculty")}</span>
             </div>}

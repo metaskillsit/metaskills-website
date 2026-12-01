@@ -1,6 +1,7 @@
 import { getOctoberCourse } from "@/data/coursesOctober";
 import { kubernetesCoachingCourses } from "@/data/coursesKubernetes";
 import { oscpCourse } from "@/data/coursesOffSec";
+import { quantumCourse, quantumImages, quantumTrack, localizeQuantumCourse } from "@/data/coursesQuantum";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -39,7 +40,7 @@ import aiEducationImg2 from "@/assets/programmes-aieducation-2.jpg";
 import aiEducationImg3 from "@/assets/programmes-aieducation-3.jpg";
 
 const ProgramsSection = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const ct = (key: string) => key === "buildOpTools" ? getOctoberCourse("build-operational-tools-ai-coding-agents")?.title || t(`courses.${key}.title`) : t(`courses.${key}.title`);
 
   const programCategories = [
@@ -181,6 +182,13 @@ const ProgramsSection = () => {
       ],
     },
     {
+      title: t(quantumTrack.titleKey),
+      description: t(quantumTrack.descriptionKey),
+      images: quantumImages,
+      isNew: true,
+      courses: [{ name: localizeQuantumCourse(quantumCourse, i18n.resolvedLanguage || i18n.language).title, slug: quantumCourse.slug }],
+    },
+    {
       title: t("programmes.cloudAiStackTitle"),
       description: t("programmes.cloudAiStackDesc"),
       images: [cloudDevOpsImg, aiStackImg],
@@ -246,6 +254,7 @@ const ProgramsSection = () => {
               <h4 className="font-heading text-xl font-medium tracking-tight text-foreground mb-2">
                 {cat.title}
               </h4>
+              {'isNew' in cat && cat.isNew && <span className="inline-block mb-3 bg-accent text-accent-foreground px-2 py-1 text-xs font-semibold rounded-sm">{t("quantum.newArea")}</span>}
               <p className="body-p mb-4">
                 {cat.description}
               </p>

@@ -1,6 +1,7 @@
 import { getOctoberCourse } from "@/data/coursesOctober";
 import { kubernetesCoachingCourses } from "@/data/coursesKubernetes";
 import { oscpCourse } from "@/data/coursesOffSec";
+import { quantumCourse, quantumTrack, localizeQuantumCourse } from "@/data/coursesQuantum";
 import { useState, useRef, useEffect } from "react";
 import { Menu, X, ChevronRight, ChevronDown, Globe } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -186,6 +187,11 @@ const Navbar = () => {
             { label: t("courses.mccAiSecurity.title"), href: "/course/mcc-plus-ai-security-autonomous-defence" },
             { label: t("courses.aiWargaming.title"), href: "/course/ai-wargaming-test-decisions" },
           ],
+        },
+        {
+          label: `${t(quantumTrack.titleKey)} · ${t("quantum.new")}`,
+          href: `/programmes#${quantumTrack.id}`,
+          subItems: [{ label: localizeQuantumCourse(quantumCourse, i18n.resolvedLanguage || i18n.language).title, href: `/course/${quantumCourse.slug}` }],
         },
         {
           label: t("programmes.cloudAiStackTitle"),

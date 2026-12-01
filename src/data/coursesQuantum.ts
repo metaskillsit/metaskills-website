@@ -1,0 +1,93 @@
+import type { Course } from "./courses";
+import lab from "@/assets/courses/quantum-security-lab.jpg";
+import migration from "@/assets/courses/quantum-security-migration.jpg";
+import workshop from "@/assets/courses/quantum-resilience-workshop.jpg";
+
+export const quantumImages = [lab, migration, workshop];
+export const quantumTrack = { id: "quantum-security", titleKey: "quantum.title", descriptionKey: "quantum.description" };
+
+export const quantumCourse: Course = {
+  slug: "post-quantum-security-resilience",
+  title: "Post-Quantum Security & Quantum Resilience",
+  category: "Quantum Security & Resilience",
+  categoryAnchor: quantumTrack.id,
+  tagline: "Prepare your infrastructure, cryptography and organisation for the quantum era.",
+  heroImage: lab,
+  heroAlt: "Illustrative cybersecurity engineers reviewing cryptographic infrastructure",
+  generatedHero: true,
+  duration: "2-day technical core · Optional bespoke extension",
+  nextRunDate: "",
+  whyAttend: "Quantum computing introduces opportunities in optimisation, financial modelling and advanced analytics—but also threatens the cryptography protecting digital identities, financial systems and sensitive information. This course connects practical post-quantum security with organisational readiness, governance and resilience.\n\nThe two-day technical core equips IT professionals to understand quantum threats, discuss risks with management and guide teams towards a post-quantum migration. Organisations can extend the same learning journey into a bespoke financial-sector capability programme, with scope and delivery agreed by enquiry.",
+  objectives: [
+    "Understand quantum computing, quantum gates and the security implications of quantum algorithms.",
+    "Identify vulnerabilities in encryption, digital signing and public-key cryptography, including near-term and longer-term business risks.",
+    "Explore NIST post-quantum algorithms, ETSI QKD and relevant international and Singapore governance approaches.",
+    "Build a post-quantum readiness framework, migration roadmap and resource plan.",
+    "Practise cryptographic discovery, Cryptographic Bill of Materials (CBOM) and quantum-safe migration of SSH and file transfer.",
+    "Translate technical findings into management conversations and organisational next steps.",
+  ],
+  whoShouldAttend: ["IT professionals, infrastructure engineers and cybersecurity practitioners", "Technology, risk and governance teams preparing for post-quantum migration", "Financial-sector teams seeking a bespoke quantum resilience learning journey"],
+  prerequisites: ["Basic digital literacy", "Diploma in a STEM discipline"],
+  courseDesign: "One course, with a two-day technical core and an optional bespoke extension. Core lessons run from 9:00am to 5:30pm, including lunch and breaks; Day 1 registration begins at 8:45am. The extended financial-sector journey is scoped separately and is not included in the two-day core.",
+  schedule: [
+    { day: "Day 1 · Quantum computing and cryptography", items: ["Current quantum industry landscape, quantum gates and algorithms, including a 30-minute hands-on Shor’s algorithm exercise", "Encryption, digital signing, business applications of public-key cryptography and quantum vulnerabilities"] },
+    { day: "Day 1 · Standards, compliance and governance", items: ["NIST PQC algorithms, ETSI QKD and approaches from NSA, EU, Australia, MAS and CSA", "60-minute hands-on exploration of NIST PQC algorithms and QKD protocols"] },
+    { day: "Day 2 · Readiness and discovery", items: ["Post-quantum readiness framework, migration roadmaps, manpower and resource requirements", "Pilot projects: discovery, mitigation and verification; 60-minute cryptographic discovery and CBOM exercise"] },
+    { day: "Day 2 · Applied migration", items: ["Planning a real-world post-quantum migration", "Three-hour hands-on quantum-safe migration project covering SSH and file transfer"] },
+    { day: "Optional bespoke extension · Financial-sector quantum resilience", items: ["A customised journey of at least four weeks can be scoped for a cohort of 30–45 participants; duration, cohort size and delivery are agreed separately", "Quantum information science, algorithms, architecture, communications and sensing; cryptographic agility, PQC, quantum readiness and resilience", "Banking, financial services, digital identity and financial market infrastructure use cases, governance and risk-management workshops", "Proposed blend of in-person and live virtual learning, pre- and post-programme assessments and an applied team project", "Programme materials, participant resources and a final report documenting learning outcomes and quantum resilience recommendations", "International venues, research collaboration, laboratory access and external partners are subject to separate feasibility and confirmation—not included or guaranteed"] },
+  ],
+  practicalActivities: ["Quantum-gate and Shor’s algorithm exercise", "NIST PQC algorithm and QKD protocol exploration", "Cryptographic discovery and CBOM", "Quantum-safe SSH and file-transfer migration"],
+  fees: { selfSponsored: "Contact us for fees", corporateSmall: "Contact us for a tailored quotation", corporateLarge: "Contact us for a tailored quotation" },
+  feeNotes: ["The two-day core and optional bespoke extension are quoted according to the agreed scope."],
+  certificationStatus: "Professional development course",
+  seoTitle: "Post-Quantum Security & Quantum Resilience | Metaskills Institute",
+  seoDescription: "Two-day post-quantum security training with practical cryptographic discovery and migration, plus an optional bespoke financial-sector quantum resilience extension.",
+  whatsappMessage: "Hello Metaskills Institute, I would like to enquire about Post-Quantum Security & Quantum Resilience, including the two-day core and optional bespoke extension.",
+};
+
+const zh: Partial<Course> = {
+  title: "后量子安全与量子韧性", category: "量子安全与韧性",
+  tagline: "为量子时代做好基础设施、密码技术及组织准备。",
+  duration: "两天技术核心课程 · 可选定制拓展",
+  whyAttend: "量子计算为优化、金融建模及高级分析带来机遇，同时也威胁着保护数字身份、金融系统和敏感信息的密码技术。本课程将实用的后量子安全与组织准备、治理及韧性相结合。\n\n两天技术核心课程帮助IT专业人士理解量子威胁、与管理层讨论风险，并引导团队开展后量子迁移。机构可通过咨询，将同一学习路径拓展为面向金融行业的定制能力发展课程，具体范围与授课安排另行商定。",
+  objectives: ["理解量子计算、量子门及量子算法的安全影响。", "识别加密、数字签名及公钥密码技术中的漏洞，以及近期与长期业务风险。", "探索NIST后量子算法、ETSI QKD及相关国际和新加坡治理方法。", "建立后量子准备框架、迁移路线图及资源计划。", "实践密码资产发现、密码物料清单（CBOM）以及SSH和文件传输的量子安全迁移。", "将技术发现转化为管理层沟通与组织行动。"],
+  whoShouldAttend: ["IT专业人士、基础设施工程师及网络安全从业者", "准备进行后量子迁移的技术、风险及治理团队", "寻求定制量子韧性学习路径的金融行业团队"],
+  prerequisites: ["基本数字素养", "STEM学科文凭"],
+  courseDesign: "一门课程，包含两天技术核心课程及可选定制拓展。核心课程每天上午9时至下午5时30分，含午餐及休息；第一天上午8时45分开始签到。金融行业拓展路径另行确定范围，不包含在两天核心课程内。",
+  schedule: [
+    { day: "第一天 · 量子计算与密码技术", items: ["量子产业现状、量子门与算法，包含30分钟Shor算法实践", "加密、数字签名、公钥密码的业务应用及量子漏洞"] },
+    { day: "第一天 · 标准、合规与治理", items: ["NIST PQC算法、ETSI QKD，以及NSA、欧盟、澳大利亚、MAS及CSA的方法", "60分钟NIST PQC算法与QKD协议实践探索"] },
+    { day: "第二天 · 准备与发现", items: ["后量子准备框架、迁移路线图、人力及资源需求", "发现、缓解及验证试点；60分钟密码资产发现与CBOM实践"] },
+    { day: "第二天 · 应用迁移", items: ["规划实际后量子迁移", "三小时SSH及文件传输量子安全迁移项目"] },
+    { day: "可选定制拓展 · 金融行业量子韧性", items: ["可为30–45名参与者规划至少四周的定制路径；时长、人数及授课安排另行商定", "量子信息科学、算法、架构、通信与传感；密码敏捷性、PQC、量子准备及韧性", "银行、金融服务、数字身份及金融市场基础设施案例，以及治理和风险管理工作坊", "拟结合面授与实时线上学习、课前课后评估及团队应用项目", "课程材料、学习资源及记录学习成果和量子韧性建议的最终报告", "国际场地、研究合作、实验室及外部伙伴需另行评估和确认，不包含或保证提供"] },
+  ],
+  practicalActivities: ["量子门与Shor算法实践", "NIST PQC算法与QKD协议探索", "密码资产发现及CBOM", "SSH与文件传输量子安全迁移"],
+  fees: { selfSponsored: "联系我们了解费用", corporateSmall: "联系我们获取定制报价", corporateLarge: "联系我们获取定制报价" },
+  feeNotes: ["两天核心课程及可选定制拓展按商定范围报价。"], certificationStatus: "专业发展课程",
+};
+const vi: Partial<Course> = {
+  title: "An ninh Hậu lượng tử & Khả năng Chống chịu Lượng tử", category: "An ninh & Khả năng Chống chịu Lượng tử",
+  tagline: "Chuẩn bị hạ tầng, mật mã và tổ chức cho kỷ nguyên lượng tử.",
+  duration: "Phần kỹ thuật cốt lõi 2 ngày · Mở rộng tùy chỉnh tùy chọn",
+  whyAttend: "Điện toán lượng tử mở ra cơ hội trong tối ưu hóa, mô hình tài chính và phân tích nâng cao, đồng thời đe dọa nền tảng mật mã bảo vệ danh tính số, hệ thống tài chính và thông tin nhạy cảm. Khóa học kết nối an ninh hậu lượng tử thực tiễn với sự sẵn sàng, quản trị và khả năng chống chịu của tổ chức.\n\nPhần kỹ thuật cốt lõi hai ngày giúp chuyên gia CNTT hiểu các mối đe dọa lượng tử, trao đổi rủi ro với lãnh đạo và hướng dẫn đội ngũ chuyển đổi hậu lượng tử. Tổ chức có thể mở rộng cùng lộ trình thành chương trình phát triển năng lực tùy chỉnh cho ngành tài chính; phạm vi và hình thức triển khai được thỏa thuận qua tư vấn.",
+  objectives: ["Hiểu điện toán lượng tử, cổng lượng tử và tác động bảo mật của thuật toán lượng tử.", "Nhận diện lỗ hổng trong mã hóa, chữ ký số và mật mã khóa công khai, gồm rủi ro kinh doanh ngắn hạn và dài hạn.", "Khám phá thuật toán hậu lượng tử NIST, ETSI QKD và các cách tiếp cận quản trị quốc tế và Singapore.", "Xây dựng khung sẵn sàng hậu lượng tử, lộ trình chuyển đổi và kế hoạch nguồn lực.", "Thực hành khám phá tài sản mật mã, danh mục thành phần mật mã (CBOM) và chuyển đổi SSH, truyền tệp an toàn lượng tử.", "Chuyển kết quả kỹ thuật thành trao đổi với lãnh đạo và các bước hành động của tổ chức."],
+  whoShouldAttend: ["Chuyên gia CNTT, kỹ sư hạ tầng và người làm an ninh mạng", "Đội ngũ công nghệ, rủi ro và quản trị chuẩn bị chuyển đổi hậu lượng tử", "Đội ngũ ngành tài chính cần lộ trình học tập tùy chỉnh về chống chịu lượng tử"],
+  prerequisites: ["Năng lực số cơ bản", "Bằng diploma thuộc lĩnh vực STEM"],
+  courseDesign: "Một khóa học với phần kỹ thuật cốt lõi hai ngày và phần mở rộng tùy chỉnh tùy chọn. Giờ học cốt lõi từ 9:00 đến 17:30, gồm ăn trưa và nghỉ giải lao; đăng ký ngày đầu từ 8:45. Lộ trình mở rộng cho ngành tài chính được xác định riêng và không nằm trong phần cốt lõi hai ngày.",
+  schedule: [
+    { day: "Ngày 1 · Điện toán lượng tử và mật mã", items: ["Bối cảnh ngành lượng tử, cổng và thuật toán lượng tử, gồm bài thực hành thuật toán Shor 30 phút", "Mã hóa, chữ ký số, ứng dụng kinh doanh của mật mã khóa công khai và lỗ hổng lượng tử"] },
+    { day: "Ngày 1 · Tiêu chuẩn, tuân thủ và quản trị", items: ["Thuật toán NIST PQC, ETSI QKD và cách tiếp cận của NSA, EU, Australia, MAS và CSA", "Khám phá thực hành thuật toán NIST PQC và giao thức QKD trong 60 phút"] },
+    { day: "Ngày 2 · Sẵn sàng và khám phá", items: ["Khung sẵn sàng hậu lượng tử, lộ trình chuyển đổi và yêu cầu nhân lực, nguồn lực", "Dự án thử nghiệm khám phá, giảm thiểu và xác minh; bài tập khám phá mật mã và CBOM 60 phút"] },
+    { day: "Ngày 2 · Chuyển đổi ứng dụng", items: ["Lập kế hoạch chuyển đổi hậu lượng tử thực tế", "Dự án thực hành ba giờ về chuyển đổi SSH và truyền tệp an toàn lượng tử"] },
+    { day: "Mở rộng tùy chỉnh tùy chọn · Chống chịu lượng tử cho ngành tài chính", items: ["Có thể thiết kế lộ trình ít nhất bốn tuần cho 30–45 người; thời lượng, quy mô và hình thức triển khai được thỏa thuận riêng", "Khoa học thông tin, thuật toán, kiến trúc, truyền thông và cảm biến lượng tử; tính linh hoạt mật mã, PQC, sự sẵn sàng và khả năng chống chịu lượng tử", "Tình huống ngân hàng, dịch vụ tài chính, danh tính số và hạ tầng thị trường tài chính; hội thảo quản trị và quản lý rủi ro", "Đề xuất kết hợp học trực tiếp và trực tuyến thời gian thực, đánh giá trước/sau chương trình và dự án ứng dụng nhóm", "Tài liệu chương trình, nguồn học liệu và báo cáo cuối cùng về kết quả học tập, khuyến nghị chống chịu lượng tử", "Địa điểm quốc tế, hợp tác nghiên cứu, tiếp cận phòng thí nghiệm và đối tác bên ngoài cần đánh giá, xác nhận riêng; không được bao gồm hay bảo đảm"] },
+  ],
+  practicalActivities: ["Thực hành cổng lượng tử và thuật toán Shor", "Khám phá thuật toán NIST PQC và giao thức QKD", "Khám phá mật mã và CBOM", "Chuyển đổi SSH và truyền tệp an toàn lượng tử"],
+  fees: { selfSponsored: "Liên hệ để biết học phí", corporateSmall: "Liên hệ để nhận báo giá tùy chỉnh", corporateLarge: "Liên hệ để nhận báo giá tùy chỉnh" },
+  feeNotes: ["Phần cốt lõi hai ngày và phần mở rộng tùy chọn được báo giá theo phạm vi đã thỏa thuận."], certificationStatus: "Khóa phát triển chuyên môn",
+};
+
+export const localizeQuantumCourse = (course: Course, language = "en"): Course => {
+  if (course.slug !== quantumCourse.slug) return course;
+  const locale = language.split("-")[0];
+  return { ...course, ...(locale === "zh" ? zh : locale === "vi" ? vi : {}) };
+};

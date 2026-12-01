@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Integrate the supplied quantum documents into one course with a two-day technical core and an explicitly optional bespoke financial-sector extension; add a new Quantum Security & Resilience track and NEW highlights.
+- [x] Verify the unified course, programme listing, menu, translations and enquiry links on desktop and mobile.
+
 - [x] Add Dr Tan Teik Guan after Christopher Say in Cybersecurity and DevOps and the homepage roster, using his supplied CV and portrait; verify all three languages and profile display.
 
 - [x] Add OSCP preparation under Cloud and DevOps using supplied content, matching course presentation and enquiry links; verify fees, listing links and layouts.

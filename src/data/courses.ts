@@ -957,6 +957,8 @@ import { cloudCertCourses } from "./coursesCloudCert";
 courses.push(...cloudCertCourses);
 
 import { oscpCourse } from "./coursesOffSec";
+import { quantumCourse } from "./coursesQuantum";
+courses.push(quantumCourse);
 const existingOscp = courses.find(course => course.slug === oscpCourse.slug);
 if (existingOscp) Object.assign(existingOscp, oscpCourse);
 else courses.push(oscpCourse);

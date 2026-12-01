@@ -6,6 +6,7 @@ import { Course } from "@/data/courses";
 import { useCourseTranslation } from "@/hooks/useCourseTranslation";
 import ImageSlideshow from "@/components/ImageSlideshow";
 import { CourseEnquiryButton } from "./CoachingCourseContent";
+import { quantumCourse } from "@/data/coursesQuantum";
 
 interface CourseHeroProps {
   course: Course;
@@ -59,6 +60,7 @@ const CourseHero = ({ course, categoryImages, isNew }: CourseHeroProps) => {
             >
               {ct.category}
             </motion.p>
+            {course.slug === quantumCourse.slug && <span className="bg-accent text-accent-foreground text-xs font-semibold px-2 py-1 rounded-sm">{t("quantum.new")}</span>}
           </div>
           <h1 className="font-heading text-xl md:text-2xl lg:text-3xl font-bold text-white leading-tight mb-1">
             {ct.title}
