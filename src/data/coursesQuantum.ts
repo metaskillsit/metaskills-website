@@ -30,7 +30,13 @@ export const quantumCourse: Course = {
     "Practise cryptographic discovery, Cryptographic Bill of Materials (CBOM) and quantum-safe migration of SSH and file transfer.",
     "Translate technical findings into management conversations and organisational next steps.",
   ],
-  whoShouldAttend: ["IT professionals, infrastructure engineers and cybersecurity practitioners", "Technology, risk and governance teams preparing for post-quantum migration", "Financial-sector teams seeking a bespoke quantum resilience learning journey"],
+  whoShouldAttend: [
+    "Critical Information Infrastructure (CII) owners responsible for systems delivering essential services, including teams preparing migration-plan submissions to CSA via Sector Leads",
+    "Organisations holding sensitive information that must remain confidential for many years",
+    "Providers of important or critical services—such as communications and digital transactions—where information integrity and confidentiality are essential",
+    "IT, infrastructure, cybersecurity, risk, governance and procurement professionals leading or supporting quantum-safe migration",
+    "Financial-sector teams seeking a bespoke quantum resilience learning journey",
+  ],
   prerequisites: ["Basic digital literacy", "Diploma in a STEM discipline"],
   courseDesign: "One course, with a two-day technical core and an optional bespoke extension. Core lessons run from 9:00am to 5:30pm, including lunch and breaks; Day 1 registration begins at 8:45am. The extended financial-sector journey is scoped separately and is not included in the two-day core.",
   schedule: [
@@ -59,7 +65,13 @@ const zh: Partial<Course> = {
     href: "https://www.csa.gov.sg/alerts-and-advisories/advisories/advisory-on-quantum-safe-migration-for-organisations/",
   },
   objectives: ["理解量子计算、量子门及量子算法的安全影响。", "识别加密、数字签名及公钥密码技术中的漏洞，以及近期与长期业务风险。", "探索NIST后量子算法、ETSI QKD及相关国际和新加坡治理方法。", "建立后量子准备框架、迁移路线图及资源计划。", "实践密码资产发现、密码物料清单（CBOM）以及SSH和文件传输的量子安全迁移。", "将技术发现转化为管理层沟通与组织行动。"],
-  whoShouldAttend: ["IT专业人士、基础设施工程师及网络安全从业者", "准备进行后量子迁移的技术、风险及治理团队", "寻求定制量子韧性学习路径的金融行业团队"],
+  whoShouldAttend: [
+    "负责提供基本服务之系统的关键信息基础设施（CII）拥有者，包括准备通过行业主管向CSA提交迁移计划的团队",
+    "持有须长期保密敏感信息的机构",
+    "提供通信、数字交易等重要或关键服务，且必须确保信息完整性与机密性的机构",
+    "领导或支持量子安全迁移的IT、基础设施、网络安全、风险、治理及采购专业人士",
+    "寻求定制量子韧性学习路径的金融行业团队",
+  ],
   prerequisites: ["基本数字素养", "STEM学科文凭"],
   courseDesign: "一门课程，包含两天技术核心课程及可选定制拓展。核心课程每天上午9时至下午5时30分，含午餐及休息；第一天上午8时45分开始签到。金融行业拓展路径另行确定范围，不包含在两天核心课程内。",
   schedule: [
@@ -83,7 +95,13 @@ const vi: Partial<Course> = {
     href: "https://www.csa.gov.sg/alerts-and-advisories/advisories/advisory-on-quantum-safe-migration-for-organisations/",
   },
   objectives: ["Hiểu điện toán lượng tử, cổng lượng tử và tác động bảo mật của thuật toán lượng tử.", "Nhận diện lỗ hổng trong mã hóa, chữ ký số và mật mã khóa công khai, gồm rủi ro kinh doanh ngắn hạn và dài hạn.", "Khám phá thuật toán hậu lượng tử NIST, ETSI QKD và các cách tiếp cận quản trị quốc tế và Singapore.", "Xây dựng khung sẵn sàng hậu lượng tử, lộ trình chuyển đổi và kế hoạch nguồn lực.", "Thực hành khám phá tài sản mật mã, danh mục thành phần mật mã (CBOM) và chuyển đổi SSH, truyền tệp an toàn lượng tử.", "Chuyển kết quả kỹ thuật thành trao đổi với lãnh đạo và các bước hành động của tổ chức."],
-  whoShouldAttend: ["Chuyên gia CNTT, kỹ sư hạ tầng và người làm an ninh mạng", "Đội ngũ công nghệ, rủi ro và quản trị chuẩn bị chuyển đổi hậu lượng tử", "Đội ngũ ngành tài chính cần lộ trình học tập tùy chỉnh về chống chịu lượng tử"],
+  whoShouldAttend: [
+    "Chủ sở hữu Hạ tầng Thông tin Quan trọng (CII) chịu trách nhiệm về các hệ thống cung cấp dịch vụ thiết yếu, gồm các đội ngũ chuẩn bị nộp kế hoạch chuyển đổi cho CSA qua Sector Leads",
+    "Tổ chức lưu giữ thông tin nhạy cảm cần được bảo mật trong nhiều năm",
+    "Đơn vị cung cấp dịch vụ quan trọng hoặc thiết yếu—như truyền thông và giao dịch số—trong đó tính toàn vẹn và bảo mật thông tin là thiết yếu",
+    "Chuyên gia CNTT, hạ tầng, an ninh mạng, rủi ro, quản trị và mua sắm dẫn dắt hoặc hỗ trợ chuyển đổi an toàn lượng tử",
+    "Đội ngũ ngành tài chính cần lộ trình học tập tùy chỉnh về chống chịu lượng tử",
+  ],
   prerequisites: ["Năng lực số cơ bản", "Bằng diploma thuộc lĩnh vực STEM"],
   courseDesign: "Một khóa học với phần kỹ thuật cốt lõi hai ngày và phần mở rộng tùy chỉnh tùy chọn. Giờ học cốt lõi từ 9:00 đến 17:30, gồm ăn trưa và nghỉ giải lao; đăng ký ngày đầu từ 8:45. Lộ trình mở rộng cho ngành tài chính được xác định riêng và không nằm trong phần cốt lõi hai ngày.",
   schedule: [

@@ -24,6 +24,11 @@ describe("Unified quantum programme", () => {
     expect(quantumCourse.whyAttend).toContain("31 December 2031");
     expect(quantumCourse.whyAttendReference?.href).toBe("https://www.csa.gov.sg/alerts-and-advisories/advisories/advisory-on-quantum-safe-migration-for-organisations/");
   });
+  it("highlights the organisation categories identified by CSA", () => {
+    expect(quantumCourse.whoShouldAttend[0]).toContain("Critical Information Infrastructure (CII) owners");
+    expect(quantumCourse.whoShouldAttend[1]).toContain("sensitive information that must remain confidential for many years");
+    expect(quantumCourse.whoShouldAttend[2]).toContain("communications and digital transactions");
+  });
   it("does not invent fees, intake dates or confirmed partnerships", () => {
     expect(quantumCourse.feeBreakdown).toBeUndefined();
     expect(quantumCourse.nextRunDate).toBe("");
@@ -35,6 +40,7 @@ describe("Unified quantum programme", () => {
     const course = localizeQuantumCourse(quantumCourse, language);
     expect(course.schedule.map(section => section.items.length)).toEqual([2, 2, 2, 2, 6]);
     expect(course.objectives).toHaveLength(6);
+    expect(course.whoShouldAttend).toHaveLength(5);
     expect(course.prerequisites).toHaveLength(2);
   });
 });
