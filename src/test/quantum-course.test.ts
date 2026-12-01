@@ -16,6 +16,12 @@ describe("Unified quantum programme", () => {
     expect(extension.items[0]).toContain("at least four weeks");
     expect(extension.items[0]).toContain("30–45 participants");
   });
+  it("uses CSA's exact CII procurement milestone and official source", () => {
+    expect(quantumCourse.whyAttend).toContain("1 January 2028");
+    expect(quantumCourse.whyAttend).toContain("digital component");
+    expect(quantumCourse.whyAttend).toContain("31 December 2031");
+    expect(quantumCourse.whyAttendReference?.href).toBe("https://www.csa.gov.sg/alerts-and-advisories/advisories/advisory-on-quantum-safe-migration-for-organisations/");
+  });
   it("does not invent fees, intake dates or confirmed partnerships", () => {
     expect(quantumCourse.feeBreakdown).toBeUndefined();
     expect(quantumCourse.nextRunDate).toBe("");

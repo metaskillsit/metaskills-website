@@ -26,6 +26,16 @@ const CourseContent = ({ course }: CourseContentProps) => {
           {t("coursePage.whyAttend")}
         </h2>
         <p className="text-muted-foreground leading-relaxed whitespace-pre-line">{ct.whyAttend}</p>
+        {course.whyAttendReference && (
+          <a
+            href={course.whyAttendReference.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
+          >
+            {course.whyAttendReference.label} <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        )}
 
         {course.slug === "vibe-coding-for-digital-builders" && (
           <div className="mt-6 flex flex-wrap items-center gap-4 p-4 bg-muted rounded-lg border border-border">

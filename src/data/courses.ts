@@ -41,6 +41,7 @@ export interface Course {
   tagline: string;
   heroImage: string;
   whyAttend: string;
+  whyAttendReference?: { label: string; href: string };
   objectives: string[];
   courseDesign: string;
   schedule: { day: string; items: string[] }[];
