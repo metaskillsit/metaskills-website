@@ -29,7 +29,10 @@ describe("Unified quantum programme", () => {
     expect(quantumCourse.whoShouldAttend[1]).toContain("sensitive information that must remain confidential for many years");
     expect(quantumCourse.whoShouldAttend[2]).toContain("communications and digital transactions");
   });
-  it("does not invent fees, intake dates or confirmed partnerships", () => {
+  it("records the confirmed course delivery partner", () => {
+    expect(quantumCourse.partnershipWith).toBe("Dr Tan Teik Guan, PQCee Pte Ltd");
+  });
+  it("does not invent fees, intake dates or confirmed extension partnerships", () => {
     expect(quantumCourse.feeBreakdown).toBeUndefined();
     expect(quantumCourse.nextRunDate).toBe("");
     expect(getCourseSchedule(quantumCourse.slug)).toEqual([]);

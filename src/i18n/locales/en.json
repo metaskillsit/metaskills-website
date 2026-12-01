@@ -4,7 +4,8 @@
     "description": "Post-quantum cryptography, migration readiness and organisational resilience—from hands-on IT security to a bespoke financial-sector learning journey.",
     "new": "NEW",
     "newArea": "NEW COURSE AREA",
-    "duration": "2-day core · Optional bespoke extension"
+    "duration": "2-day core · Optional bespoke extension",
+    "partnership": "Conducted in partnership with {{name}}"
   },
   "nav": {
     "about": "About",

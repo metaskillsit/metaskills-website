@@ -219,7 +219,12 @@ const ProgrammesPage = () => {
       description: t(quantumTrack.descriptionKey),
       image: quantumCourse.heroImage,
       isNew: true,
-      courses: [{ name: localizeQuantumCourse(quantumCourse, i18n.resolvedLanguage || i18n.language).title, slug: quantumCourse.slug, isNew: true }],
+      courses: [{
+        name: localizeQuantumCourse(quantumCourse, i18n.resolvedLanguage || i18n.language).title,
+        slug: quantumCourse.slug,
+        isNew: true,
+        partnerNote: t("quantum.partnership", { name: quantumCourse.partnershipWith }),
+      }],
     },
     {
       id: "cloud-ai-stack",

@@ -53,6 +53,7 @@ export interface Course {
   };
   duration?: string;
   jointlyOfferedBy?: string;
+  partnershipWith?: string;
   whatYouLearn?: string[];
   afterCompleting?: string[];
   i18nKey?: string;

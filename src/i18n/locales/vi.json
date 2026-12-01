@@ -4,7 +4,8 @@
     "description": "Mật mã hậu lượng tử, sự sẵn sàng chuyển đổi và khả năng chống chịu của tổ chức—từ thực hành an ninh CNTT đến lộ trình tùy chỉnh cho ngành tài chính.",
     "new": "MỚI",
     "newArea": "LĨNH VỰC KHÓA HỌC MỚI",
-    "duration": "Cốt lõi 2 ngày · Mở rộng tùy chỉnh tùy chọn"
+    "duration": "Cốt lõi 2 ngày · Mở rộng tùy chỉnh tùy chọn",
+    "partnership": "Được giảng dạy với sự hợp tác của {{name}}"
   },
   "nav": {
     "about": "Giới thiệu",
