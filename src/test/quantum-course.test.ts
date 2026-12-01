@@ -16,7 +16,9 @@ describe("Unified quantum programme", () => {
     expect(extension.items[0]).toContain("at least four weeks");
     expect(extension.items[0]).toContain("30–45 participants");
   });
-  it("uses CSA's exact CII procurement milestone and official source", () => {
+  it("uses CSA's exact CII milestones and official source", () => {
+    expect(quantumCourse.whyAttend).toContain("31 March 2027");
+    expect(quantumCourse.whyAttend).toContain("board member or senior leader accountable");
     expect(quantumCourse.whyAttend).toContain("1 January 2028");
     expect(quantumCourse.whyAttend).toContain("digital component");
     expect(quantumCourse.whyAttend).toContain("31 December 2031");
