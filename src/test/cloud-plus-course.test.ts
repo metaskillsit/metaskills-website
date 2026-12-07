@@ -42,6 +42,27 @@ describe("CompTIA Cloud+ Certification Preparation", () => {
     expect(course.caseStudy!.activities).toHaveLength(10);
     expect(course.caseStudy!.deliverables).toEqual([]);
   });
+  it("shows only the confirmed package and names what is not included", () => {
+    expect(course.feeInclusions).toEqual([
+      "Five days of instructor-led training",
+      "CompTIA Cloud+ examination preparation",
+      "One CompTIA Cloud+ examination voucher (one examination attempt)",
+    ]);
+    expect(course.feeNotes!.join(" ")).toMatch(/Not included: examination retakes, additional examination vouchers/);
+  });
+  it("states voucher terms without a fixed validity period and advertises no unapproved technologies", () => {
+    const voucher = course.detailSections!.find(s => s.heading === "Examination Voucher Terms")!;
+    expect(voucher.items).toHaveLength(7);
+    expect(voucher.notes).toContain("Additional examination attempts are not included.");
+    expect(JSON.stringify(voucher)).not.toMatch(/\d+\s*(months?|days?|years?)/i);
+    const environment = course.detailSections!.find(s => s.heading === "Training Environment and Requirements")!;
+    expect(environment.items).toHaveLength(5);
+    expect(JSON.stringify(environment)).not.toMatch(/Docker|Kubernetes|Git\b/);
+  });
+  it("answers the six supplied questions, with retakes excluded", () => {
+    expect(course.faqs).toHaveLength(6);
+    expect(course.faqs!.find(f => f.question === "Are examination retakes included?")?.answer).toBe("No. Additional attempts require separate arrangements.");
+  });
   it("identifies course, ID, run, fee and enquiry type in each enquiry", () => {
     for (const [message, type] of [[course.whatsappMessage!, "Individual"], [course.corporateEnquiryMessage!, "Corporate"]]) {
       expect(message).toContain("CompTIA Cloud+ Certification Preparation");

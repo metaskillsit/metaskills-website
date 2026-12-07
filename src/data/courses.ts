@@ -114,6 +114,7 @@ export interface Course {
   about?: string[];
   whyAttendList?: string[];
   domainOverview?: { heading: string; domains: { name: string; weight: number }[]; sourceLabel?: string; sourceHref?: string };
+  detailSections?: { heading: string; intro?: string; items?: string[]; notes?: string[] }[];
   caseStudy?: { heading: string; body: string[]; activities: string[]; deliverables?: string[] };
   eligibility?: { title: string; body: string[] }[];
   curriculumHeading?: string;

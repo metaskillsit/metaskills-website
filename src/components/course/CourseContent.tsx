@@ -498,6 +498,28 @@ const CourseContent = ({ course }: CourseContentProps) => {
         </motion.div>
       )}
 
+      {course.detailSections?.map(section => (
+        <div key={section.heading}>
+          <h2 className="font-heading text-2xl font-bold text-foreground mb-4">{section.heading}</h2>
+          {section.intro && <p className="text-muted-foreground leading-relaxed mb-4">{section.intro}</p>}
+          {section.items && (
+            <div className="grid sm:grid-cols-2 gap-3">
+              {section.items.map(item => (
+                <div key={item} className="flex gap-3 text-sm text-foreground/80 leading-relaxed">
+                  <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-primary mt-2" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+          )}
+          {section.notes && (
+            <div className="mt-5 p-4 bg-muted rounded-sm border border-border space-y-2">
+              {section.notes.map(note => <p key={note} className="text-sm text-foreground/80 leading-relaxed">{note}</p>)}
+            </div>
+          )}
+        </div>
+      ))}
+
       {course.examOutlines && (
         <div>
           <h2 className="font-heading text-2xl font-bold text-foreground mb-4">Examination Outline Update</h2>

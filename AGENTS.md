@@ -17,3 +17,4 @@
 - Course and breadcrumb structured data is built by one helper from the course record's fee, dates and category, and enquiry messages are composed from the same record constants; this keeps search metadata and enquiries in step with published facts.
 - About text, capability lists, examination domain overviews, case studies and morning/afternoon day sessions are opt-in fields on the course record rendered by the shared course content component; this lets new courses add sections without a separate template.
 - Case-study deliverables are flagged per item like fee inclusions and shown only when confirmed; this keeps unapproved training outputs off course pages.
+- Extra titled course sections (intro, bullet list, notes) are supplied as detailSections on the course record; this avoids a new component per section type.

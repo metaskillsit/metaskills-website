@@ -56,10 +56,30 @@ const moduleContent: { title: string; topics: string[]; practical: string }[] = 
 /** Shown in the fee box only when `confirmed` is true; flip the flag once the course administrator confirms an item. */
 export const cloudPlusFeeInclusions: { label: string; confirmed: boolean }[] = [
   { label: "Five days of instructor-led training", confirmed: true },
+  { label: "CompTIA Cloud+ examination preparation", confirmed: true },
   { label: "One CompTIA Cloud+ examination voucher (one examination attempt)", confirmed: true },
-  { label: "Training materials", confirmed: false },
-  { label: "Practice assessment", confirmed: false },
+  // Proposed additional inclusions, subject to training team confirmation.
+  { label: "Participant training materials", confirmed: false },
+  { label: "Practical learning exercises", confirmed: false },
+  { label: "Enterprise cloud infrastructure case studies", confirmed: false },
+  { label: "Examination preparation questions", confirmed: false },
+  { label: "Mock examination or practice assessment", confirmed: false },
+  { label: "Examination registration guidance", confirmed: false },
+  { label: "Metaskills Certificate of Completion, subject to completion requirements", confirmed: false },
 ];
+
+/** Training technologies are advertised only once the training team approves them. */
+export const cloudPlusTrainingTechnologies: { label: string; confirmed: boolean }[] = [
+  { label: "Linux virtual machines", confirmed: false },
+  { label: "Cloud demonstration environments", confirmed: false },
+  { label: "Git", confirmed: false },
+  { label: "Docker", confirmed: false },
+  { label: "Kubernetes", confirmed: false },
+  { label: "Infrastructure as Code tools", confirmed: false },
+  { label: "Infrastructure monitoring and logging tools", confirmed: false },
+  { label: "Isolated troubleshooting environments", confirmed: false },
+];
+const approvedTechnologies = cloudPlusTrainingTechnologies.filter(item => item.confirmed).map(item => item.label);
 
 /** Case-study deliverables are published only after the training team confirms them. */
 export const cloudPlusCaseStudyDeliverables: { label: string; confirmed: boolean }[] = [
@@ -171,7 +191,7 @@ export const cloudPlusCourse: Course = {
   prerequisitesNote: "CompTIA recommends approximately two to three years of relevant hands-on experience in systems administration or cloud engineering. CompTIA Network+ and Server+ knowledge, or equivalent competencies, are recommended. These are recommended prerequisites rather than mandatory certification requirements.",
   curriculumHeading: "Detailed Programme Curriculum",
   curriculumIntro: `The programme covers all six CompTIA Cloud+ ${EXAM_CODE} examination domains. Weightings shown are the examination domain weightings published by CompTIA.`,
-  domainOverview: { heading: "Examination Domain Overview", domains: cloudPlusDomains, sourceLabel: "Source: CompTIA — Cloud+ certification", sourceHref: CLOUD_PLUS_SOURCE_URL },
+  domainOverview: { heading: "Examination Domain Overview", domains: cloudPlusDomains, sourceLabel: "Official certification reference: CompTIA Cloud+", sourceHref: CLOUD_PLUS_SOURCE_URL },
   curriculum: cloudPlusDomains.map((domain, index) => ({
     title: `Module ${index + 1} — ${moduleContent[index].title}`,
     weighting: `${domain.weight}%`,
@@ -252,6 +272,7 @@ export const cloudPlusCourse: Course = {
   feeNotes: [
     "Inclusive of training and one CompTIA Cloud+ certification examination voucher.",
     "The voucher covers one examination attempt; the examination fee is not charged separately.",
+    "Not included: examination retakes, additional examination vouchers, official CompTIA CertMaster subscriptions, extended cloud computing credits, personal cloud subscriptions and certification renewal fees.",
   ],
   feeInclusions: cloudPlusFeeInclusions.filter(item => item.confirmed).map(item => item.label),
   duration: "5 training days (40 hours)",
@@ -274,6 +295,47 @@ export const cloudPlusCourse: Course = {
     "The examination is scheduled separately from the training programme.",
     "Participants must pass the official CompTIA examination to obtain certification.",
     "Course attendance alone does not confer CompTIA Cloud+ certification.",
+    "The passing score is a scaled score rather than a direct percentage of correctly answered questions.",
+  ],
+  detailSections: [
+    {
+      heading: "Examination Voucher Terms",
+      intro: "Each enrolled participant receives one examination voucher for one CompTIA Cloud+ certification examination attempt. The voucher is subject to:",
+      items: [
+        "CompTIA examination voucher conditions",
+        "Applicable country restrictions",
+        "Examination version compatibility",
+        "Voucher validity and expiry",
+        "Examination appointment availability",
+        "Pearson VUE examination policies",
+        "Cancellation and rescheduling conditions",
+      ],
+      notes: ["Additional examination attempts are not included."],
+    },
+    {
+      heading: "Training Environment and Requirements",
+      intro: "Participants are recommended to bring or have:",
+      items: [
+        "Laptop and charger",
+        "Modern web browser",
+        "Stable internet connectivity",
+        "Basic command-line knowledge",
+        "Administrator rights where software installation is required",
+      ],
+      notes: [
+        ...(approvedTechnologies.length ? [`Training technologies: ${approvedTechnologies.join(", ")}.`] : []),
+        "Practical work uses approved sandbox training environments rather than production systems.",
+        "Any additional personal subscription a participant would need is disclosed before enrolment.",
+      ],
+    },
+  ],
+  faqs: [
+    { question: "Is the CompTIA Cloud+ examination included?", answer: "Yes. The S$3,000 course fee includes one CompTIA Cloud+ examination voucher for one examination attempt." },
+    { question: "Are examination retakes included?", answer: "No. Additional attempts require separate arrangements." },
+    { question: "Which examination version is covered?", answer: "CompTIA Cloud+ CV0-004, subject to the examination version applicable at the time of training." },
+    { question: "Is Cloud+ specific to AWS or Microsoft Azure?", answer: "No. Cloud+ is a vendor-neutral certification covering transferable cloud infrastructure competencies." },
+    { question: "Do I need an existing cloud certification?", answer: "No. However, foundational IT infrastructure, networking and systems administration knowledge is recommended." },
+    { question: "Is this course suitable for beginners?", answer: "The programme is intended for IT professionals with foundational technical knowledge." },
   ],
   corporateTraining: {
     heading: "Corporate Training",

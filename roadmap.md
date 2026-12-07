@@ -43,4 +43,5 @@
 - [x] Group Cloud and DevOps courses into AWS architecture, Kubernetes/container platforms and Linux/Red Hat learning subgroups on the programmes page, with translated headings and verified desktop/mobile rendering.
 
 - [x] Add CompTIA Cloud+ Certification Preparation under Cloud, DevOps & AI Stack with listings, menu, banner, curriculum, agenda, case study and exam facts.
-- [ ] Cloud+: publish case-study deliverables, FAQs and extra fee inclusions once the owner supplies or confirms them.
+- [x] Cloud+: add supplied fee package, voucher terms, participant requirements and FAQs.
+- [ ] Cloud+: publish case-study deliverables, proposed extra inclusions and training technologies once the training team confirms them.
