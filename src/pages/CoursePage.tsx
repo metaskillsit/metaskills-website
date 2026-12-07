@@ -30,9 +30,11 @@ const CoursePageContent = ({ slug }: { slug: string }) => {
   const location = useLocation();
   if (course && (course.slug !== slug || (course.routePath && location.pathname !== course.routePath))) return <Navigate to={course.routePath || `/course/${course.slug}`} replace />;
 
-  const relatedCourses = courses
-    .filter((c) => c.category === course?.category && c.slug !== slug)
-    .slice(0, 3);
+  const relatedCourses = course?.relatedSlugs
+    ? course.relatedSlugs.map(relatedSlug => getCourseBySlug(relatedSlug)).filter((c): c is NonNullable<typeof c> => Boolean(c) && c!.slug !== course.slug)
+    : courses
+        .filter((c) => c.category === course?.category && c.slug !== slug)
+        .slice(0, 3);
 
   if (!course) {
     return (

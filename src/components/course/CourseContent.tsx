@@ -571,6 +571,19 @@ const CourseContent = ({ course }: CourseContentProps) => {
           <div className="space-y-3 text-foreground/80 leading-relaxed mb-6">
             {course.corporateTraining.body.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
           </div>
+          {course.corporateTraining.options && (
+            <div className="mb-6">
+              {course.corporateTraining.optionsLabel && <p className="text-xs font-semibold text-foreground/80 uppercase tracking-wider mb-3">{course.corporateTraining.optionsLabel}</p>}
+              <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
+                {course.corporateTraining.options.map(option => (
+                  <li key={option} className="flex gap-3 text-sm text-foreground/80 leading-relaxed">
+                    <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-primary mt-2" />
+                    <span>{option}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <Button asChild>
             <a href={`https://wa.me/6589866146?text=${encodeURIComponent(course.corporateEnquiryMessage || `Hi, I would like to enquire about corporate training for ${course.title}.`)}`} target="_blank" rel="noopener noreferrer">
               {course.corporateTraining.cta}

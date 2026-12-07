@@ -126,7 +126,9 @@ export interface Course {
   examOutlineNotice?: string;
   faqs?: { question: string; answer: string }[];
   corporateEnquiryMessage?: string;
-  corporateTraining?: { heading: string; body: string[]; cta: string };
+  corporateTraining?: { heading: string; body: string[]; cta: string; optionsLabel?: string; options?: string[] };
+  /** Slugs of existing courses to show as related programmes; unknown slugs are ignored. */
+  relatedSlugs?: string[];
   trademarkDisclaimer?: string;
   seoKeywords?: string[];
   feeBreakdown?: { training: number; exam: number; total: number; examLabel: string; optionalExams?: { label: string; price: number }[] };

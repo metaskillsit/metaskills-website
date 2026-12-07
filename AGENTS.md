@@ -18,3 +18,4 @@
 - About text, capability lists, examination domain overviews, case studies and morning/afternoon day sessions are opt-in fields on the course record rendered by the shared course content component; this lets new courses add sections without a separate template.
 - Case-study deliverables are flagged per item like fee inclusions and shown only when confirmed; this keeps unapproved training outputs off course pages.
 - Extra titled course sections (intro, bullet list, notes) are supplied as detailSections on the course record; this avoids a new component per section type.
+- A course may name its related programmes by slug; slugs that match no course are dropped, otherwise the same-category default applies; this keeps related links to courses that exist.

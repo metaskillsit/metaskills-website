@@ -59,8 +59,8 @@ describe("CompTIA Cloud+ Certification Preparation", () => {
     expect(environment.items).toHaveLength(5);
     expect(JSON.stringify(environment)).not.toMatch(/Docker|Kubernetes|Git\b/);
   });
-  it("answers the six supplied questions, with retakes excluded", () => {
-    expect(course.faqs).toHaveLength(6);
+  it("answers the ten supplied questions, with retakes excluded", () => {
+    expect(course.faqs).toHaveLength(10);
     expect(course.faqs!.find(f => f.question === "Are examination retakes included?")?.answer).toBe("No. Additional attempts require separate arrangements.");
   });
   it("identifies course, ID, run, fee and enquiry type in each enquiry", () => {
@@ -73,9 +73,16 @@ describe("CompTIA Cloud+ Certification Preparation", () => {
     }
   });
   it("publishes a S$3,000 SGD offer for the January 2027 run", () => {
-    const [data] = buildCourseStructuredData(course, `https://metaskills.sg/course/${SLUG}`) as any[];
+    const [data] = buildCourseStructuredData(course, `https://metaskills.sg/course/${SLUG}`) as Record<string, unknown>[];
     expect(data.offers).toMatchObject({ price: 3000, priceCurrency: "SGD" });
     expect(data.hasCourseInstance).toMatchObject({ startDate: "2027-01-18", endDate: "2027-01-22" });
+  });
+  it("links only to related programmes that exist on the site", () => {
+    expect(course.relatedSlugs).toHaveLength(6);
+    for (const slug of course.relatedSlugs!) expect(getCourseBySlug(slug)?.slug).toBe(slug);
+  });
+  it("carries the supplied CompTIA trademark disclaimer", () => {
+    expect(course.trademarkDisclaimer).toContain("CompTIA and CompTIA Cloud+ are trademarks of CompTIA, Inc.");
   });
   it("makes no pass guarantee or official-partner claim", () => {
     expect(JSON.stringify(course)).not.toMatch(/guarantee|Official Training Partner|authorised training centre|accredited provider/i);

@@ -43,7 +43,7 @@ const RelatedCourseCard = ({ course, index }: { course: Course; index: number })
       viewport={{ once: true }}
       transition={{ delay: index * 0.1 }}
     >
-      <Link to={`/course/${course.slug}`} className="group block">
+      <Link to={course.routePath || `/course/${course.slug}`} className="group block">
         <div className="aspect-[16/9] overflow-hidden rounded-sm mb-4">
           <ImageSlideshow
             images={images}
