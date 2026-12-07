@@ -199,6 +199,7 @@ const ProgramsSection = () => {
         { name: "AWS Certified Solutions Architect – Associate", slug: "aws-certified-solutions-architect-associate" },
         ...kubernetesCoachingCourses.map(course => ({ name: course.title, slug: course.routePath || `/courses/${course.slug}`, isExternal: true })),
         { name: ct("awsCloudDevOps"), slug: "aws-cloud-solutions-architecture-devops" },
+        { name: getOctoberCourse("comptia-cloud-plus-certification-preparation")?.title || "CompTIA Cloud+ Certification Preparation", slug: "comptia-cloud-plus-certification-preparation" },
       ],
     },
     {

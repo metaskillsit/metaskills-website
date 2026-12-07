@@ -40,6 +40,17 @@ const CourseContent = ({ course }: CourseContentProps) => {
         </div>
       )}
 
+      {course.about && (
+        <div>
+          <h2 className="font-heading text-2xl font-bold text-foreground mb-4">About the Programme</h2>
+          <div className="space-y-3">
+            {course.about.map((paragraph, i) => (
+              <p key={i} className="text-muted-foreground leading-relaxed">{paragraph}</p>
+            ))}
+          </div>
+        </div>
+      )}
+
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -49,6 +60,16 @@ const CourseContent = ({ course }: CourseContentProps) => {
           {t("coursePage.whyAttend")}
         </h2>
         <p className="text-muted-foreground leading-relaxed whitespace-pre-line">{ct.whyAttend}</p>
+        {course.whyAttendList && (
+          <div className="grid sm:grid-cols-2 gap-3 mt-5">
+            {course.whyAttendList.map((item, i) => (
+              <div key={i} className="flex gap-3 text-sm text-foreground/80 leading-relaxed">
+                <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-primary mt-2" />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        )}
         {course.whyAttendReference && (
           <a
             href={course.whyAttendReference.href}
@@ -191,6 +212,44 @@ const CourseContent = ({ course }: CourseContentProps) => {
         <div id="curriculum">
           <h2 className="font-heading text-2xl font-bold text-foreground mb-2">{course.curriculumHeading || "Course Curriculum"}</h2>
           {course.curriculumIntro && <p className="text-muted-foreground leading-relaxed mb-8">{course.curriculumIntro}</p>}
+          {course.domainOverview && (
+            <div className="mb-8 border border-border rounded-sm overflow-hidden">
+              <div className="bg-primary px-5 sm:px-6 py-3 flex items-center gap-3">
+                <ClipboardCheck className="w-4 h-4 text-accent" />
+                <h3 className="text-sm font-bold text-primary-foreground">{course.domainOverview.heading}</h3>
+              </div>
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-border text-left text-xs uppercase tracking-wider text-muted-foreground">
+                    <th scope="col" className="px-5 sm:px-6 py-3 font-semibold">Domain</th>
+                    <th scope="col" className="px-5 sm:px-6 py-3 font-semibold text-right">Weighting</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {course.domainOverview.domains.map(domain => (
+                    <tr key={domain.name} className="border-b border-border">
+                      <td className="px-5 sm:px-6 py-3 text-foreground/80">
+                        <span>{domain.name}</span>
+                        <div className="mt-2 h-1 bg-muted rounded-full overflow-hidden" aria-hidden="true">
+                          <div className="h-full bg-accent" style={{ width: `${domain.weight}%` }} />
+                        </div>
+                      </td>
+                      <td className="px-5 sm:px-6 py-3 text-right font-semibold text-foreground align-top">{domain.weight}%</td>
+                    </tr>
+                  ))}
+                  <tr className="bg-muted">
+                    <td className="px-5 sm:px-6 py-3 font-semibold text-foreground">Total</td>
+                    <td className="px-5 sm:px-6 py-3 text-right font-semibold text-foreground">{course.domainOverview.domains.reduce((sum, domain) => sum + domain.weight, 0)}%</td>
+                  </tr>
+                </tbody>
+              </table>
+              {course.domainOverview.sourceHref && (
+                <a href={course.domainOverview.sourceHref} target="_blank" rel="noopener noreferrer" className="m-5 sm:mx-6 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline">
+                  {course.domainOverview.sourceLabel || "Source"} <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
+            </div>
+          )}
           <Accordion type="multiple" defaultValue={["module-0"]} className="space-y-4">
             {course.curriculum.map((module, index) => (
               <AccordionItem key={module.title} value={`module-${index}`} className="border border-border rounded-sm overflow-hidden">
@@ -246,24 +305,76 @@ const CourseContent = ({ course }: CourseContentProps) => {
         )}
 
         <div className="space-y-6">
-          {ct.schedule.map((s) => (
+          {ct.schedule.map((s, dayIndex) => {
+            const sessions = course.schedule[dayIndex]?.sessions;
+            return (
             <div key={s.day} className="border border-border rounded-sm overflow-hidden">
               <div className="bg-primary px-6 py-3 flex items-center gap-3">
                 <BookOpen className="w-4 h-4 text-accent" />
                 <h3 className="text-sm font-bold text-primary-foreground">{s.day}</h3>
               </div>
-              <ul className="p-6 space-y-3">
-                {s.items.map((item, i) => (
-                  <li key={i} className="flex gap-3 text-sm text-foreground/80 leading-relaxed">
+              {sessions ? (
+                <div className="p-6 grid sm:grid-cols-2 gap-6">
+                  {sessions.map(session => (
+                    <div key={session.label}>
+                      <p className="text-xs font-semibold text-foreground/80 uppercase tracking-wider mb-3">{session.label}</p>
+                      <ul className="space-y-3">
+                        {session.items.map((item, i) => (
+                          <li key={i} className="flex gap-3 text-sm text-foreground/80 leading-relaxed">
+                            <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-primary mt-2" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <ul className="p-6 space-y-3">
+                  {s.items.map((item, i) => (
+                    <li key={i} className="flex gap-3 text-sm text-foreground/80 leading-relaxed">
+                      <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-primary mt-2" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            );
+          })}
+        </div>
+      </motion.div>
+
+      {course.caseStudy && (
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-accent mb-2">Integrated Enterprise Case Study</p>
+          <h2 className="font-heading text-2xl font-bold text-foreground mb-4">{course.caseStudy.heading}</h2>
+          <div className="space-y-3 mb-5">
+            {course.caseStudy.body.map(paragraph => <p key={paragraph} className="text-muted-foreground leading-relaxed">{paragraph}</p>)}
+          </div>
+          <div className="grid sm:grid-cols-2 gap-3">
+            {course.caseStudy.activities.map(item => (
+              <div key={item} className="flex gap-3 p-4 bg-muted rounded-sm border border-border text-sm text-foreground/80 leading-relaxed">
+                <CheckCircle className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+          {course.caseStudy.deliverables && course.caseStudy.deliverables.length > 0 && (
+            <div className="mt-5 p-4 bg-muted rounded-sm border border-border">
+              <p className="text-xs font-semibold text-foreground/80 uppercase tracking-wider mb-2">Participant Deliverables</p>
+              <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
+                {course.caseStudy.deliverables.map(item => (
+                  <li key={item} className="flex gap-3 text-sm text-foreground/80 leading-relaxed">
                     <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-primary mt-2" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
-          ))}
+          )}
         </div>
-      </motion.div>
+      )}
 
       {course.practicalActivities && (
         <motion.div

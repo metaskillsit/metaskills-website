@@ -203,6 +203,7 @@ const Navbar = () => {
             { label: "AWS Certified Solutions Architect – Associate", href: "/course/aws-certified-solutions-architect-associate" },
             ...kubernetesCoachingCourses.map(course => ({ label: course.title, href: course.routePath || `/courses/${course.slug}` })),
             { label: t("courses.awsCloudDevOps.title"), href: "/course/aws-cloud-solutions-architecture-devops" },
+            { label: getOctoberCourse("comptia-cloud-plus-certification-preparation")?.title || "CompTIA Cloud+ Certification Preparation", href: "/course/comptia-cloud-plus-certification-preparation" },
             { label: oscpCourse.title, href: oscpCourse.routePath || `/courses/${oscpCourse.slug}` },
           ],
         },

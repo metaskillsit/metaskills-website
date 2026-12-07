@@ -56,7 +56,7 @@ export interface Course {
   whyAttendReference?: { label: string; href: string };
   objectives: string[];
   courseDesign: string;
-  schedule: { day: string; items: string[] }[];
+  schedule: { day: string; items: string[]; sessions?: { label: string; items: string[] }[] }[];
   nextRunDate: string;
   fees: {
     selfSponsored: string;
@@ -111,6 +111,10 @@ export interface Course {
   // Optional structured fields used by examination-inclusive certification programmes
   overview?: string[];
   highlights?: string[];
+  about?: string[];
+  whyAttendList?: string[];
+  domainOverview?: { heading: string; domains: { name: string; weight: number }[]; sourceLabel?: string; sourceHref?: string };
+  caseStudy?: { heading: string; body: string[]; activities: string[]; deliverables?: string[] };
   eligibility?: { title: string; body: string[] }[];
   curriculumHeading?: string;
   curriculumIntro?: string;
