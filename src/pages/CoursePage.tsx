@@ -20,6 +20,7 @@ import CoursePastRuns from "@/components/course/CoursePastRuns";
 import CourseSchedule from "@/components/course/CourseSchedule";
 import CoursePastClients from "@/components/course/CoursePastClients";
 import CoachingCourseContent from "@/components/course/CoachingCourseContent";
+import { buildCourseStructuredData } from "@/lib/courseStructuredData";
 import { localizeQuantumCourse, quantumCourse } from "@/data/coursesQuantum";
 
 
@@ -101,6 +102,16 @@ const CoursePageInner = ({ course: baseCourse, categoryImages, pastRuns, courseS
       setTag(`meta[property="${property}"]`, 'meta', { property }, 'content', String(value));
     }
     setTag('meta[name="twitter:card"]', 'meta', { name: 'twitter:card' }, 'content', 'summary_large_image');
+    if (course.seoKeywords) {
+      setTag('meta[name="twitter:title"]', 'meta', { name: 'twitter:title' }, 'content', String(course.seoTitle));
+      setTag('meta[name="twitter:description"]', 'meta', { name: 'twitter:description' }, 'content', String(course.seoDescription));
+      setTag('meta[name="keywords"]', 'meta', { name: 'keywords' }, 'content', course.seoKeywords.join(', '));
+      if (course.generatedHero && course.heroImage) {
+        const image = `https://metaskills.sg${course.heroImage}`;
+        setTag('meta[property="og:image"]', 'meta', { property: 'og:image' }, 'content', image);
+        setTag('meta[name="twitter:image"]', 'meta', { name: 'twitter:image' }, 'content', image);
+      }
+    }
     return () => modified.forEach(({ element, attribute, previous, created }) => {
       if (created) element.remove();
       else if (previous === null) element.removeAttribute(attribute);
@@ -120,6 +131,11 @@ const CoursePageInner = ({ course: baseCourse, categoryImages, pastRuns, courseS
         <meta property="og:url" content={canonicalUrl} />
         <meta name="twitter:card" content="summary_large_image" />
         <script type="application/ld+json">{JSON.stringify({ "@context": "https://schema.org", "@type": "Course", name: course.title, description: course.whyAttend, provider: { "@type": "Organization", name: "Metaskills Institute" }, ...(course.feeBreakdown ? { offers: course.feeBreakdown.optionalExams ? [{ "@type": "Offer", name: "Course only", price: course.feeBreakdown.training, priceCurrency: "SGD", url: canonicalUrl }, { "@type": "Offer", name: "Course with all five optional exams", price: course.feeBreakdown.total, priceCurrency: "SGD", url: canonicalUrl }] : { "@type": "Offer", price: course.feeBreakdown.total, priceCurrency: "SGD", url: canonicalUrl } } : {}) })}</script>
+      </Helmet>}
+      {course.seoKeywords && <Helmet>
+        <title>{course.seoTitle}</title>
+        <meta name="description" content={course.seoDescription} />
+        {buildCourseStructuredData(course, canonicalUrl).map(data => <script key={data["@type"]} type="application/ld+json">{JSON.stringify(data)}</script>)}
       </Helmet>}
       <Navbar />
       <main className="pt-20 md:pt-[90px]">

@@ -100,9 +100,14 @@ export const cisspFeeInclusions: { label: string; confirmed: boolean }[] = [
   { label: "Examination registration guidance", confirmed: true },
 ];
 
+const COURSE_ID = "cissp-certification-preparation";
+const COURSE_NAME = "CISSP® Certification Preparation";
+const COURSE_RUN = "4–8 January 2027";
+const COURSE_FEE = "S$4,000 per participant";
+
 export const cisspCourse: Course = {
-  slug: "cissp-certification-preparation",
-  title: "CISSP® Certification Preparation",
+  slug: COURSE_ID,
+  title: COURSE_NAME,
   category: "MCC+ Cyber Defence Certification",
   categoryLabel: "Cyber Foundations & Defence (MCC+)",
   categoryAnchor: "mcc-foundations",
@@ -199,10 +204,10 @@ export const cisspCourse: Course = {
     { day: "Day 4 — Security Operations and Software Security", items: ["Security Operations", "Incident response", "Disaster recovery and business continuity", "Software Development Security", "Secure SDLC and DevSecOps", "Cybersecurity incident tabletop exercise"] },
     { day: "Day 5 — Integrated Case Studies and Examination Preparation", items: ["Integrated enterprise cybersecurity case study", "Cross-domain knowledge consolidation", "Management-oriented security decision-making", "Scenario-based examination techniques", "Timed practice assessment", "Review of practice assessment answers", "Identification of individual knowledge gaps", "Personalised examination preparation planning", "Examination registration guidance"] },
   ],
-  nextRunDate: "4–8 January 2027",
+  nextRunDate: COURSE_RUN,
   trainingDates: ["2027-01-04", "2027-01-05", "2027-01-06", "2027-01-07", "2027-01-08"],
   fees: {
-    selfSponsored: "S$4,000 per participant — examination included",
+    selfSponsored: `${COURSE_FEE} — examination included`,
     corporateSmall: "Contact us for corporate training rates.",
     corporateLarge: "Contact us for corporate training rates.",
   },
@@ -238,10 +243,37 @@ export const cisspCourse: Course = {
     { question: "Is the CISSP examination included?", answer: "Yes. The S$4,000 course fee includes the five-day training programme and one CISSP certification examination attempt." },
     { question: "Will I receive CISSP certification after attending the course?", answer: "No. Participants must pass the ISC2 examination and satisfy the applicable certification requirements." },
     { question: "Can I attend without five years of cybersecurity experience?", answer: "Yes. Participants may attend the training without meeting the full certification experience requirements. Candidates who pass the examination without the required experience may pursue the Associate of ISC2 pathway." },
-    { question: "Is the examination conducted during the training?", answer: "The examination is separately scheduled at an authorised testing centre, subject to appointment availability and ISC2 examination policies." },
+    { question: "Is the examination conducted during the training?", answer: "The examination is separately scheduled at an authorised testing centre, subject to appointment availability." },
+    { question: "Is this programme suitable for beginners?", answer: "This is an advanced professional certification preparation programme. Foundational cybersecurity and IT knowledge are strongly recommended." },
+    { question: "Does the course cover all eight CISSP domains?", answer: "Yes. The programme is designed to cover all eight examination domains through structured learning, case studies and examination preparation." },
+    { question: "Does the fee include examination retakes?", answer: "The advertised course fee includes one examination attempt. Additional attempts are subject to separate arrangements and applicable fees." },
+    { question: "Can this course be customised for organisations?", answer: "Yes. Organisations may enquire about private training arrangements, delivery formats and customised cybersecurity case studies." },
+    { question: "Is the examination syllabus changing in 2027?", answer: "Yes. ISC2 has announced a revised examination outline effective 15 April 2027. Participants should prepare according to the outline applicable to their intended examination date." },
   ],
-  whatsappMessage: "Hi, I would like to enquire about CISSP Certification Preparation, upcoming run 4–8 January 2027.",
-  corporateEnquiryMessage: "Hi, I would like to request corporate training for CISSP Certification Preparation.",
-  seoTitle: "CISSP® Certification Preparation | Metaskills",
-  seoDescription: "Five-day CISSP certification preparation covering all eight ISC2 examination domains. 4–8 January 2027. S$4,000 per participant, examination included.",
+  corporateTraining: {
+    heading: "Corporate and Government Training",
+    body: [
+      "Metaskills Institute supports organisations seeking to strengthen cybersecurity capabilities across technical, operational and leadership teams.",
+      "Private CISSP preparation programmes may be arranged for enterprises, government agencies and institutional clients, with training schedules and relevant case studies tailored to organisational requirements.",
+    ],
+    cta: "Enquire About Corporate Training",
+  },
+  trademarkDisclaimer: "CISSP® is a registered trademark of ISC2, Inc. Certification examinations and credential awards are governed by ISC2. Completion of this preparation programme does not automatically confer CISSP certification.",
+  // Each enquiry names the course, its ID, the run, the published fee and whether it is an individual or corporate enquiry.
+  whatsappMessage: `Hi, I would like to enquire about ${COURSE_NAME} (Course ID: ${COURSE_ID}). Course run: ${COURSE_RUN}. Published fee: ${COURSE_FEE}, examination included. Enquiry type: Individual.`,
+  corporateEnquiryMessage: `Hi, I would like to enquire about corporate training for ${COURSE_NAME} (Course ID: ${COURSE_ID}). Course run: ${COURSE_RUN} or a private run. Published fee: ${COURSE_FEE}, examination included. Enquiry type: Corporate.`,
+  seoTitle: "CISSP Certification Training Singapore | Exam Included | Metaskills",
+  seoDescription: "Prepare for the ISC2 CISSP certification with Metaskills Institute's five-day instructor-led cybersecurity programme in Singapore. S$4,000 inclusive of examination.",
+  seoKeywords: [
+    "CISSP Singapore",
+    "CISSP training Singapore",
+    "CISSP certification course Singapore",
+    "CISSP examination preparation",
+    "CISSP course with examination included",
+    "ISC2 CISSP training",
+    "Advanced cybersecurity training Singapore",
+    "Cybersecurity management certification",
+    "Enterprise security architecture training",
+    "Corporate CISSP training Singapore",
+  ],
 };

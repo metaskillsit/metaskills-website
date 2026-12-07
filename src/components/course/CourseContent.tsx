@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { CheckCircle, Clock, BookOpen, ExternalLink, Info, ClipboardCheck, MonitorPlay } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -429,6 +430,24 @@ const CourseContent = ({ course }: CourseContentProps) => {
             ))}
           </Accordion>
         </div>
+      )}
+
+      {course.corporateTraining && (
+        <div className="p-6 md:p-8 bg-muted rounded-sm border border-border">
+          <h2 className="font-heading text-2xl font-bold text-foreground mb-4">{course.corporateTraining.heading}</h2>
+          <div className="space-y-3 text-foreground/80 leading-relaxed mb-6">
+            {course.corporateTraining.body.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+          <Button asChild>
+            <a href={`https://wa.me/6589866146?text=${encodeURIComponent(course.corporateEnquiryMessage || `Hi, I would like to enquire about corporate training for ${course.title}.`)}`} target="_blank" rel="noopener noreferrer">
+              {course.corporateTraining.cta}
+            </a>
+          </Button>
+        </div>
+      )}
+
+      {course.trademarkDisclaimer && (
+        <p className="text-[11px] leading-relaxed text-muted-foreground/80">{course.trademarkDisclaimer}</p>
       )}
     </>
   );

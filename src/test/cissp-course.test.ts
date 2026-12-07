@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { courses, getCourseBySlug } from "@/data/courses";
 import { getCourseSchedule } from "@/data/courseSchedule";
+import { buildCourseStructuredData } from "@/lib/courseStructuredData";
 import { cisspExamOutlines, getExamOutlineForDate } from "@/data/coursesCissp";
 
 const course = getCourseBySlug("cissp-certification-preparation")!;
@@ -37,5 +38,30 @@ describe("CISSP Certification Preparation", () => {
   it("states the passing standard as a scaled score, never as 70%", () => {
     expect(course.examFacts!.find(f => f.label === "Passing scaled score")?.value).toBe("700 out of 1,000");
     expect(JSON.stringify(course)).not.toContain("70%");
+  });
+  it("answers all nine supplied questions, including retakes and the 2027 syllabus change", () => {
+    expect(course.faqs).toHaveLength(9);
+    expect(course.faqs!.find(f => f.question === "Does the fee include examination retakes?")?.answer).toContain("includes one examination attempt");
+    expect(course.faqs!.find(f => f.question === "Is the examination syllabus changing in 2027?")?.answer).toContain("15 April 2027");
+  });
+  it("identifies course, ID, run, fee and enquiry type in each enquiry", () => {
+    for (const [message, type] of [[course.whatsappMessage!, "Individual"], [course.corporateEnquiryMessage!, "Corporate"]]) {
+      expect(message).toContain("CISSP® Certification Preparation");
+      expect(message).toContain("Course ID: cissp-certification-preparation");
+      expect(message).toContain("4–8 January 2027");
+      expect(message).toContain("S$4,000 per participant");
+      expect(message).toContain(`Enquiry type: ${type}`);
+    }
+  });
+  it("publishes a S$4,000 SGD offer for the 4–8 January 2027 run with no ratings or reviews", () => {
+    const [data] = buildCourseStructuredData(course, "https://metaskills.sg/course/cissp-certification-preparation") as any[];
+    expect(data.offers).toMatchObject({ price: 4000, priceCurrency: "SGD" });
+    expect(data.hasCourseInstance).toMatchObject({ startDate: "2027-01-04", endDate: "2027-01-08" });
+    expect(data.aggregateRating).toBeUndefined();
+    expect(data.review).toBeUndefined();
+  });
+  it("carries the ISC2 trademark disclaimer and makes no official-partner claim", () => {
+    expect(course.trademarkDisclaimer).toContain("registered trademark of ISC2, Inc.");
+    expect(JSON.stringify(course)).not.toMatch(/Official Training Partner|authorised training centre|accredited provider/i);
   });
 });
