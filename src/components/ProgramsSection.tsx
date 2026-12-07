@@ -168,6 +168,7 @@ const ProgramsSection = () => {
         { name: ct("mccThreatHunting"), slug: "mcc-plus-threat-hunting-blue-team" },
         { name: getOctoberCourse("comptia-a-plus-certification-preparation")?.title || "CompTIA A+ Certification Preparation", slug: "comptia-a-plus-certification-preparation" },
         { name: getOctoberCourse("comptia-cysa-plus-certification-preparation")?.title || "CompTIA CySA+ Certification Preparation", slug: "comptia-cysa-plus-certification-preparation" },
+        { name: getOctoberCourse("cissp-certification-preparation")?.title || "CISSP® Certification Preparation", slug: "cissp-certification-preparation" },
       ],
     },
     {

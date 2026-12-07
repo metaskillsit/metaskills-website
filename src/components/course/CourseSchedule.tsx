@@ -9,9 +9,10 @@ interface CourseScheduleProps {
   courseTitle: string;
   showUpcoming?: boolean;
   enquiryMessage?: string;
+  corporateEnquiryMessage?: string;
 }
 
-const CourseSchedule = ({ schedule, courseTitle, showUpcoming = false, enquiryMessage }: CourseScheduleProps) => {
+const CourseSchedule = ({ schedule, courseTitle, showUpcoming = false, enquiryMessage, corporateEnquiryMessage }: CourseScheduleProps) => {
   const { t } = useTranslation();
   if (!schedule.length) return null;
 
@@ -24,7 +25,10 @@ const CourseSchedule = ({ schedule, courseTitle, showUpcoming = false, enquiryMe
         <h2 className="font-heading text-xl font-bold text-foreground mb-4 flex items-center gap-2"><Calendar className="w-5 h-5 text-primary" />Course Schedule</h2>
         <div className="flex flex-wrap items-center justify-between gap-5">
           <div className="space-y-2">{upcomingRuns.map(run => <div key={run.dates}><p className="text-xs text-muted-foreground">Upcoming Run</p><p className="font-semibold text-foreground">{run.dates}</p></div>)}</div>
-          <Button asChild><a href={`https://wa.me/6589866146?text=${encodeURIComponent(enquiryMessage || `Hi, I would like to enquire about ${courseTitle}.`)}`} target="_blank" rel="noopener noreferrer">Enquire About This Run</a></Button>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild><a href={`https://wa.me/6589866146?text=${encodeURIComponent(enquiryMessage || `Hi, I would like to enquire about ${courseTitle}.`)}`} target="_blank" rel="noopener noreferrer">Enquire About This Run</a></Button>
+            {corporateEnquiryMessage && <Button asChild variant="outline"><a href={`https://wa.me/6589866146?text=${encodeURIComponent(corporateEnquiryMessage)}`} target="_blank" rel="noopener noreferrer">Request Corporate Training</a></Button>}
+          </div>
         </div>
       </div>
     </section>

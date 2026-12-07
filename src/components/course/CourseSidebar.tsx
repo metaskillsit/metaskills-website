@@ -118,6 +118,19 @@ const CourseSidebar = ({ course }: CourseSidebarProps) => {
                   ))}
                   <p className="pt-2">{course.gstNote || t("coursePage.gstNote")}</p>
                 </div>
+                {course.feeInclusions && course.feeInclusions.length > 0 && (
+                  <div className="border-t border-border pt-3">
+                    <p className="text-xs font-semibold text-foreground/80 uppercase tracking-wider mb-2">Fee Includes</p>
+                    <ul className="space-y-1.5">
+                      {course.feeInclusions.map(item => (
+                        <li key={item} className="flex gap-2 text-sm text-foreground/80 leading-snug">
+                          <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-primary mt-1.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 {course.optionalAddOns && course.optionalAddOns.length > 0 && (
                   <div className="border-t border-border pt-3">
                     <div className="flex items-center gap-2 mb-2">

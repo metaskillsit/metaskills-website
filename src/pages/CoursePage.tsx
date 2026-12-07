@@ -183,7 +183,7 @@ const CoursePageInner = ({ course: baseCourse, categoryImages, pastRuns, courseS
 
         {course.feeBreakdown && <section className="border-b border-border"><div className="max-w-[1140px] mx-auto px-6 py-8 space-y-3 text-muted-foreground leading-relaxed"><h2 className="font-heading text-xl font-bold text-foreground">Delivery Mode</h2><p>{course.learningFormat?.mode}</p>{course.learningFormat?.body.map((paragraph: string) => <p key={paragraph}>{paragraph}</p>)}<p>Daily schedule: {course.dailySchedule}</p></div></section>}
 
-        <CourseSchedule schedule={courseSchedule} courseTitle={ct.title} showUpcoming={course.reviewPreview} enquiryMessage={course.whatsappMessage} />
+        <CourseSchedule schedule={courseSchedule} courseTitle={ct.title} showUpcoming={course.reviewPreview} enquiryMessage={course.whatsappMessage} corporateEnquiryMessage={course.corporateEnquiryMessage} />
 
         <div className="max-w-[1140px] mx-auto px-6 py-14">
           <div className="grid lg:grid-cols-3 gap-14">

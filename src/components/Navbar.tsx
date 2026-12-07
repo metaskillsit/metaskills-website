@@ -176,6 +176,7 @@ const Navbar = () => {
             { label: t("courses.mccThreatHunting.title"), href: "/course/mcc-plus-threat-hunting-blue-team" },
             { label: getOctoberCourse("comptia-a-plus-certification-preparation")?.title || "CompTIA A+ Certification Preparation", href: "/course/comptia-a-plus-certification-preparation" },
             { label: getOctoberCourse("comptia-cysa-plus-certification-preparation")?.title || "CompTIA CySA+ Certification Preparation", href: "/course/comptia-cysa-plus-certification-preparation" },
+            { label: getOctoberCourse("cissp-certification-preparation")?.title || "CISSP® Certification Preparation", href: "/course/cissp-certification-preparation" },
           ],
         },
         {

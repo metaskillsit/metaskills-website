@@ -12,3 +12,5 @@
 - OffSec coaching content, fees, illustrative hero and listing titles resolve from one typed course record merged by slug; this prevents duplicate pages and inconsistent catalogue facts.
 - New faculty profiles shared by the homepage and team page use a single data record with locale-keyed translations; this avoids duplicated portrait and biography details.
 - Quantum course content and full locale overrides share one typed record; its catalogue, homepage, menu and course page resolve from that record so the optional bespoke extension cannot become a duplicate course or an implied core inclusion.
+- Examination-inclusive certification courses keep exam outlines as dated versions in the course record, with curriculum weightings derived from them and unverified versions carrying no weightings; the applicable outline is chosen by examination date, so syllabus changes need one data edit.
+- Fee inclusions are flagged per item and only confirmed items are shown; this keeps unapproved package claims off course pages.

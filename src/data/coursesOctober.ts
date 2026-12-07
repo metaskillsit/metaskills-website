@@ -1,4 +1,5 @@
 import type { Course } from "./courses";
+import { cisspCourse } from "./coursesCissp";
 import image0 from "@/assets/courses/ai-coding-agents-hero.webp";
 import image1 from "@/assets/courses/comptia-a-plus-hero.webp";
 import image2 from "@/assets/courses/comptia-cysa-plus-hero.webp";
@@ -388,6 +389,7 @@ export const octoberCourses: Course[] = [
   "seoTitle": "CompTIA CySA+ Certification Preparation | Metaskills",
   "seoDescription": "Five-day cybersecurity analyst preparation course on 8–12 February 2027. S$2,500 per participant. Examination voucher excluded and charged separately."
 },
+cisspCourse,
 ];
 
 export const getOctoberCourse = (slug: string) => octoberCourses.find(course => course.slug === slug);

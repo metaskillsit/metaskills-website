@@ -33,6 +33,18 @@ const categoryImages: Record<string, string[]> = {
 export const getCategoryImages = (category: string): string[] =>
   categoryImages[category] || [courseAgenticAi1, courseAgenticAi2, courseAgenticAi3];
 
+export interface ExamOutlineVersion {
+  id: string;
+  label: string;
+  /** ISO date from which examinations follow this outline. */
+  effectiveFrom: string;
+  sourceHref: string;
+  /** Omit until the weightings have been verified against the official outline. */
+  domains?: { name: string; weight: number }[];
+  guidance: string;
+  supplementaryTopicsUnderReview?: string[];
+}
+
 export interface Course {
   slug: string;
   routePath?: string;
@@ -96,6 +108,19 @@ export interface Course {
   cancellationProcessingFee?: number;
   dailySchedule?: string;
   gstNote?: string;
+  // Optional structured fields used by examination-inclusive certification programmes
+  overview?: string[];
+  highlights?: string[];
+  eligibility?: { title: string; body: string[] }[];
+  curriculumHeading?: string;
+  curriculumIntro?: string;
+  curriculum?: { title: string; weighting?: string; topics: string[]; practical?: string }[];
+  feeInclusions?: string[];
+  examFacts?: { label: string; value: string }[];
+  examOutlines?: ExamOutlineVersion[];
+  examOutlineNotice?: string;
+  faqs?: { question: string; answer: string }[];
+  corporateEnquiryMessage?: string;
   feeBreakdown?: { training: number; exam: number; total: number; examLabel: string; optionalExams?: { label: string; price: number }[] };
 }
 

@@ -6,6 +6,7 @@ import { useCourseTranslation } from "@/hooks/useCourseTranslation";
 import imdaLogo from "@/assets/logo-imda.png";
 import tinkercademyLogo from "@/assets/logo-tinkercademy.png";
 import CourseExaminationInfo from "./CourseExaminationInfo";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 interface CourseContentProps {
   course: Course;
@@ -17,6 +18,27 @@ const CourseContent = ({ course }: CourseContentProps) => {
 
   return (
     <>
+      {course.overview && (
+        <div>
+          <h2 className="font-heading text-2xl font-bold text-foreground mb-4">Programme Overview</h2>
+          <div className="space-y-3">
+            {course.overview.map((paragraph, i) => (
+              <p key={i} className="text-muted-foreground leading-relaxed">{paragraph}</p>
+            ))}
+          </div>
+          {course.highlights && (
+            <div className="grid sm:grid-cols-2 gap-3 mt-6">
+              {course.highlights.map((item, i) => (
+                <div key={i} className="flex gap-3 p-4 bg-muted rounded-sm border border-border text-sm text-foreground/80 leading-relaxed">
+                  <CheckCircle className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -117,6 +139,24 @@ const CourseContent = ({ course }: CourseContentProps) => {
         </motion.div>
       )}
 
+      {course.eligibility && (
+        <div>
+          <h2 className="font-heading text-2xl font-bold text-foreground mb-6">Certification Eligibility</h2>
+          <div className="bg-muted rounded-sm border border-border px-5 sm:px-6 divide-y divide-border">
+            {course.eligibility.map(group => (
+              <div key={group.title} className="py-5">
+                <h3 className="text-sm font-semibold text-foreground mb-2">{group.title}</h3>
+                <div className="space-y-2">
+                  {group.body.map((paragraph, i) => (
+                    <p key={i} className="text-sm text-foreground/80 leading-relaxed">{paragraph}</p>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {ct.afterCompleting && (
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -144,6 +184,44 @@ const CourseContent = ({ course }: CourseContentProps) => {
             ))}
           </div>
         </motion.div>
+      )}
+
+      {course.curriculum && (
+        <div id="curriculum">
+          <h2 className="font-heading text-2xl font-bold text-foreground mb-2">{course.curriculumHeading || "Course Curriculum"}</h2>
+          {course.curriculumIntro && <p className="text-muted-foreground leading-relaxed mb-8">{course.curriculumIntro}</p>}
+          <Accordion type="multiple" defaultValue={["module-0"]} className="space-y-4">
+            {course.curriculum.map((module, index) => (
+              <AccordionItem key={module.title} value={`module-${index}`} className="border border-border rounded-sm overflow-hidden">
+                <AccordionTrigger className="bg-primary px-5 sm:px-6 py-3 text-left text-sm font-bold text-primary-foreground leading-relaxed hover:no-underline">
+                  <span className="flex items-start gap-3 pr-3">
+                    <BookOpen className="w-4 h-4 text-accent flex-shrink-0 mt-1" />
+                    <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <span>{module.title}</span>
+                      {module.weighting && <span className="text-xs font-semibold text-accent">Examination weighting: {module.weighting}</span>}
+                    </span>
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="p-6 pb-6">
+                  <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-3">
+                    {module.topics.map((topic, i) => (
+                      <li key={i} className="flex gap-3 text-sm text-foreground/80 leading-relaxed">
+                        <div className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-primary mt-2" />
+                        <span>{topic}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {module.practical && (
+                    <div className="mt-5 p-4 bg-muted rounded-sm border border-border">
+                      <p className="text-xs font-semibold text-foreground/80 uppercase tracking-wider mb-1">Practical Application</p>
+                      <p className="text-sm text-foreground/80 leading-relaxed">{module.practical}</p>
+                    </div>
+                  )}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
       )}
 
       <motion.div
@@ -298,14 +376,59 @@ const CourseContent = ({ course }: CourseContentProps) => {
         </motion.div>
       )}
 
-      {course.certificationNote && course.certificationNote.length > 0 && (
+      {((course.certificationNote && course.certificationNote.length > 0) || course.examFacts) && (
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <CourseExaminationInfo notes={course.certificationNote} />
+          <CourseExaminationInfo notes={course.certificationNote || []} facts={course.examFacts} />
         </motion.div>
+      )}
+
+      {course.examOutlines && (
+        <div>
+          <h2 className="font-heading text-2xl font-bold text-foreground mb-4">Examination Outline Update</h2>
+          {course.examOutlineNotice && (
+            <div className="flex gap-3 p-5 mb-5 bg-accent/10 border border-accent/40 rounded-sm">
+              <Info className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+              <p className="text-sm text-foreground/80 leading-relaxed">{course.examOutlineNotice}</p>
+            </div>
+          )}
+          <div className="grid sm:grid-cols-2 gap-4">
+            {course.examOutlines.map(outline => (
+              <div key={outline.id} className="p-5 bg-muted rounded-sm border border-border">
+                <h3 className="text-sm font-semibold text-foreground">{outline.label}</h3>
+                <p className="text-xs text-muted-foreground mt-1 mb-3">
+                  Effective from {new Date(`${outline.effectiveFrom}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
+                </p>
+                <p className="text-sm text-foreground/80 leading-relaxed">{outline.guidance}</p>
+              </div>
+            ))}
+          </div>
+          <a
+            href={course.examOutlines[0].sourceHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
+          >
+            Source: ISC2 — CISSP Certification Exam Outline <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        </div>
+      )}
+
+      {course.faqs && (
+        <div>
+          <h2 className="font-heading text-2xl font-bold text-foreground mb-4">Frequently Asked Questions</h2>
+          <Accordion type="single" collapsible className="border-t border-border">
+            {course.faqs.map((faq, i) => (
+              <AccordionItem key={faq.question} value={`faq-${i}`}>
+                <AccordionTrigger className="text-left font-heading text-base text-foreground">{faq.question}</AccordionTrigger>
+                <AccordionContent className="text-foreground/80 leading-relaxed">{faq.answer}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
       )}
     </>
   );
