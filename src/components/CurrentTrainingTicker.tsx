@@ -18,8 +18,8 @@ const CurrentTrainingTicker = () => {
   const engagements = [
     "IMDA Vibe Coding (~22 runs)",
     "OCBC (16 runs)",
-    "MINDEF - DIS Strategic AI Compute and Optimisation; AWS Certification",
-    "Mediacorp",
+    "MINDEF - Data Science/AI and DevOps Training; DIS Strategic AI Compute and Optimisation; AWS Certification",
+    "Mediacorp (2 runs)",
     "MayBank (19 runs)",
     "UOB (6 runs)",
     "Sumitomo Mitsui Trust Bank (12 runs)",
