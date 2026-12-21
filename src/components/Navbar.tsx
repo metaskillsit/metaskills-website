@@ -40,19 +40,37 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
   const [langOpen, setLangOpen] = useState(false);
-  const [labsOpen, setLabsOpen] = useState(false);
-  const [programmesOpen, setProgrammesOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   
   
 
-  const labsRef = useRef<HTMLDivElement>(null);
-  const programmesRef = useRef<HTMLDivElement>(null);
+  const servicesRef = useRef<HTMLDivElement>(null);
   const contactRef = useRef<HTMLDivElement>(null);
   
   const langRef = useRef<HTMLDivElement>(null);
   const langRefMobile = useRef<HTMLDivElement>(null);
   const location = useLocation();
+
+  const servicesGroup: NavGroup = {
+    label: t("nav.services"),
+    items: [
+      { label: t("liveLabs.financeLiteracy.title"), href: "/metaskills-activity-studio" },
+      { label: t("nav.certificationStatus"), href: "/certifications/verify" },
+    ],
+    categories: [{
+      label: t("nav.msiLiveLabs"),
+      href: "/live-labs",
+      subItems: [
+        { label: t("liveLabs.overview"), href: "/live-labs" },
+        { label: t("nav.agenticAIGovernance"), href: "/agentic-ai-governance" },
+        { label: "LLM Playground (OpenWeights)", href: "/llm-playground" },
+        { label: "AI Media Studio (OpenWeights)", href: "/ai-video-studio" },
+        { label: "AI Song Generation Studio", href: "/ai-song-studio" },
+      ],
+    }],
+  };
+  const servicePaths = [...servicesGroup.items!, ...servicesGroup.categories![0].subItems].map(item => item.href);
 
   const navGroups: NavGroup[] = [
     {
@@ -66,10 +84,6 @@ const Navbar = () => {
     },
     {
       label: t("nav.programmes"),
-      items: [
-        { label: t("liveLabs.financeLiteracy.title"), href: "/metaskills-activity-studio" },
-        { label: t("nav.certificationStatus"), href: "/certifications/verify" },
-      ],
       categories: [
         {
           label: "AI Stack Masterclasses",
@@ -236,30 +250,7 @@ const Navbar = () => {
         { label: t("nav.courseFeesAndFunding"), href: "/admissions#fees" },
       ],
     },
-    {
-      label: t("nav.msiLiveLabs"),
-      items: [
-        { label: t("liveLabs.overview"), href: "/live-labs" },
-        { label: t("nav.agenticAIGovernance"), href: "/agentic-ai-governance" },
-      ],
-      categories: [
-        {
-          label: t("liveLabs.textCodeLab"),
-          href: "/live-labs",
-          subItems: [
-            { label: "LLM Playground (OpenWeights)", href: "/llm-playground" },
-          ],
-        },
-        {
-          label: t("liveLabs.mediaLab"),
-          href: "/live-labs",
-          subItems: [
-            { label: "AI Media Studio (OpenWeights)", href: "/ai-video-studio" },
-            { label: "AI Song Generation Studio", href: "/ai-song-studio" },
-          ],
-        },
-      ],
-    },
+    servicesGroup,
   ];
 
   const topNavItems = [
@@ -283,11 +274,8 @@ const Navbar = () => {
       ) {
         setLangOpen(false);
       }
-      if (programmesRef.current && !programmesRef.current.contains(e.target as Node)) {
-        setProgrammesOpen(false);
-      }
-      if (labsRef.current && !labsRef.current.contains(e.target as Node)) {
-        setLabsOpen(false);
+      if (servicesRef.current && !servicesRef.current.contains(e.target as Node)) {
+        setServicesOpen(false);
       }
       if (contactRef.current && !contactRef.current.contains(e.target as Node)) {
         setContactOpen(false);
@@ -348,44 +336,7 @@ const Navbar = () => {
           </div>
 
           <div className="hidden lg:flex items-center gap-7">
-            {topNavItems.map((item) => item.href === "/programmes" ? (
-              <div key={item.href} ref={programmesRef} className="relative">
-                <button
-                  onClick={() => setProgrammesOpen(!programmesOpen)}
-                  aria-expanded={programmesOpen}
-                  className={`flex items-center gap-1 text-[13px] font-medium tracking-wide transition-colors ${
-                    location.pathname === "/programmes" || location.pathname === "/metaskills-activity-studio" || location.pathname === "/certifications/verify"
-                      ? "text-primary"
-                      : "text-foreground/70 hover:text-primary"
-                  }`}
-                >
-                  <span>{item.label}</span>
-                  <ChevronDown size={14} />
-                </button>
-                {programmesOpen && (
-                  <div className="absolute top-full left-0 mt-2 bg-card border border-border rounded-lg shadow-xl overflow-hidden min-w-[280px] animate-in fade-in slide-in-from-top-2 duration-200 z-50">
-                    {[
-                      { label: t("nav.allProgrammes"), href: "/programmes" },
-                      { label: t("liveLabs.financeLiteracy.title"), href: "/metaskills-activity-studio" },
-                      { label: t("nav.certificationStatus"), href: "/certifications/verify" },
-                    ].map((link) => (
-                      <Link
-                        key={link.href}
-                        to={link.href}
-                        onClick={() => setProgrammesOpen(false)}
-                        className={`block px-4 py-2.5 text-sm transition-colors ${
-                          location.pathname === link.href
-                            ? "bg-primary/10 text-primary font-medium"
-                            : "text-foreground/80 hover:bg-muted hover:text-primary"
-                        }`}
-                      >
-                        {link.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ) : (
+            {topNavItems.map((item) => (
               <Link
                 key={item.label}
                 to={item.href}
@@ -397,93 +348,40 @@ const Navbar = () => {
               </Link>
             ))}
 
-            {/* Live Labs dropdown */}
-            <div ref={labsRef} className="relative">
+            {/* Services dropdown */}
+            <div ref={servicesRef} className="relative">
               <button
-                onClick={() => setLabsOpen(!labsOpen)}
+                onClick={() => setServicesOpen(!servicesOpen)}
+                aria-expanded={servicesOpen}
+                aria-controls="services-menu"
                 className={`flex items-center gap-1 text-[13px] font-medium tracking-wide transition-colors ${
-                  ["/live-labs", "/agentic-ai-governance", "/ai-video-studio", "/llm-playground", "/ai-song-studio"].includes(location.pathname)
-                    ? "text-primary"
-                    : "text-foreground/70 hover:text-primary"
+                  servicePaths.includes(location.pathname) ? "text-primary" : "text-foreground/70 hover:text-primary"
                 }`}
               >
-                <span>{t("nav.msiLiveLabs")}</span>
+                <span>{servicesGroup.label}</span>
                 <ChevronDown size={14} />
               </button>
-              {labsOpen && (
-                <div className="absolute top-full left-0 mt-2 bg-card border border-border rounded-lg shadow-xl overflow-hidden min-w-[280px] animate-in fade-in slide-in-from-top-2 duration-200 z-50">
-                  <Link
-                    to="/live-labs"
-                    onClick={() => setLabsOpen(false)}
-                    className={`block px-4 py-2.5 text-sm transition-colors ${
-                      location.pathname === "/live-labs"
-                        ? "bg-primary/10 text-primary font-medium"
-                        : "text-foreground/80 hover:bg-muted hover:text-primary"
-                    }`}
-                  >
-                    {t("liveLabs.overview")}
-                  </Link>
-                  <Link
-                    to="/agentic-ai-governance"
-                    onClick={() => setLabsOpen(false)}
-                    className={`block px-4 py-2.5 text-sm transition-colors ${
-                      location.pathname === "/agentic-ai-governance"
-                        ? "bg-primary/10 text-primary font-medium"
-                        : "text-foreground/80 hover:bg-muted hover:text-primary"
-                    }`}
-                  >
-                    {t("nav.agenticAIGovernance")}
-                  </Link>
-
+              {servicesOpen && (
+                <div id="services-menu" className="absolute top-full left-0 mt-2 bg-card border border-border rounded-lg shadow-xl overflow-hidden min-w-[280px] animate-in fade-in slide-in-from-top-2 duration-200 z-50">
+                  {servicesGroup.items!.map(item => (
+                    <Link key={item.href} to={item.href} onClick={() => setServicesOpen(false)}
+                      className={`block px-4 py-2.5 text-sm transition-colors ${location.pathname === item.href ? "bg-primary/10 text-primary font-medium" : "text-foreground/80 hover:bg-muted hover:text-primary"}`}>
+                      {item.label}
+                    </Link>
+                  ))}
                   <div className="border-t border-border px-4 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    {t("liveLabs.textCodeLab")}
+                    {t("nav.msiLiveLabs")}
                   </div>
-                  <Link
-                    to="/llm-playground"
-                    onClick={() => setLabsOpen(false)}
-                    className={`block px-4 py-2.5 text-sm transition-colors ${
-                      location.pathname === "/llm-playground"
-                        ? "bg-primary/10 text-primary font-medium"
-                        : "text-foreground/80 hover:bg-muted hover:text-primary"
-                    }`}
-                  >
-                    LLM Playground (OpenWeights)
-                  </Link>
-
-                  <div className="border-t border-border px-4 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    {t("liveLabs.mediaLab")}
-                  </div>
-                  <Link
-                    to="/ai-video-studio"
-                    onClick={() => setLabsOpen(false)}
-                    className={`block px-4 py-2.5 text-sm transition-colors ${
-                      location.pathname === "/ai-video-studio"
-                        ? "bg-primary/10 text-primary font-medium"
-                        : "text-foreground/80 hover:bg-muted hover:text-primary"
-                    }`}
-                  >
-                    AI Media Studio (OpenWeights)
-                  </Link>
-                  <Link
-                    to="/ai-song-studio"
-                    onClick={() => setLabsOpen(false)}
-                    className={`block px-4 py-2.5 text-sm transition-colors ${
-                      location.pathname === "/ai-song-studio"
-                        ? "bg-primary/10 text-primary font-medium"
-                        : "text-foreground/80 hover:bg-muted hover:text-primary"
-                    }`}
-                  >
-                    AI Song Generation Studio
-                  </Link>
-
-
-
+                  {servicesGroup.categories![0].subItems.map(item => (
+                    <Link key={item.href} to={item.href} onClick={() => setServicesOpen(false)}
+                      className={`block pl-6 pr-4 py-2.5 text-sm transition-colors ${location.pathname === item.href ? "bg-primary/10 text-primary font-medium" : "text-foreground/80 hover:bg-muted hover:text-primary"}`}>
+                      {item.label}
+                    </Link>
+                  ))}
                 </div>
               )}
             </div>
 
-
-            
             {/* Contact Us dropdown */}
             <div ref={contactRef} className="relative">
               <button
@@ -618,7 +516,7 @@ const Navbar = () => {
 
               <div className="px-6 py-8 space-y-8">
                 {navGroups.map((group) => (
-                  <div key={group.label}>
+                  <div key={group.label} data-testid={group === servicesGroup ? "mobile-services" : group.label === t("nav.programmes") ? "mobile-programmes" : undefined}>
                     <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">
                       {group.label}
                     </h3>
@@ -646,6 +544,7 @@ const Navbar = () => {
 
                     {group.categories && (
                       <ul className="space-y-1">
+                        {group.label === t("nav.programmes") && (
                         <li>
                           <Link
                             to="/programmes"
@@ -660,6 +559,7 @@ const Navbar = () => {
                             <ChevronRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity text-primary" />
                           </Link>
                         </li>
+                        )}
 
                         {group.categories.map((cat) => {
                           const isExpanded = expandedCategory === cat.label;
@@ -667,6 +567,7 @@ const Navbar = () => {
                             <li key={cat.label}>
                               <button
                                 onClick={() => toggleCategory(cat.label)}
+                                aria-expanded={isExpanded}
                                 className="w-full flex items-center justify-between py-2.5 px-3 rounded-sm text-sm transition-colors text-foreground/80 hover:bg-muted hover:text-primary"
                               >
                                 <span className="font-medium text-left">{cat.label}</span>

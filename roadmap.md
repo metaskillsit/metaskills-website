@@ -48,3 +48,5 @@
 
 - [x] Move the Activity Lab link from Live Labs to Programmes on desktop/mobile and verify the existing destination; keep unpublished.
 - [x] Add a separate certification status link under Programmes at /certifications/verify, embed the supplied portal and verify desktop/mobile navigation and portal display; keep unpublished.
+
+- [x] Move Activity Studio, certification checking and Live Labs into Services on desktop and mobile; verified all seven link destinations, navigation and translated Services labels; keep unpublished.
