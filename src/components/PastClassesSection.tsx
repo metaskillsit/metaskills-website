@@ -255,22 +255,22 @@ const PastClassesSection = () => {
         </motion.div>
       </div>
 
-      {/* Featured film — AMD × Metaskills */}
-      <div className="max-w-[1140px] mx-auto px-6 mb-12 md:mb-16">
+      {/* Featured films */}
+      <div className="max-w-[1140px] mx-auto px-6 mb-12 md:mb-16 grid grid-cols-1 md:grid-cols-2 gap-8">
         <motion.figure
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7 }}
-          className="relative"
+          className="relative min-w-0"
         >
-          <div className="flex items-center gap-3 mb-4">
-            <span className="inline-block h-px w-8 bg-accent" />
+          <div className="flex items-center gap-3 mb-4 md:min-h-10">
+            <span className="inline-block h-px w-8 shrink-0 bg-accent" />
             <span className="text-[10px] md:text-[11px] font-medium uppercase text-accent" style={{ letterSpacing: "0.28em" }}>
               Featured Film — AMD × Metaskills
             </span>
           </div>
-          <div className="relative overflow-hidden rounded-sm border border-border/60 shadow-xl bg-black aspect-[21/9]">
+          <div className="relative overflow-hidden rounded-sm border border-border/60 shadow-xl bg-black aspect-video">
             <video
               ref={videoRef}
               src={FEATURED_VIDEO_SRC}
@@ -279,7 +279,7 @@ const PastClassesSection = () => {
               loop
               playsInline
               preload="metadata"
-              className="absolute inset-0 h-full w-full object-cover object-center"
+              className="absolute inset-0 h-full w-full object-contain object-center"
             />
             <button
               type="button"
@@ -294,18 +294,16 @@ const PastClassesSection = () => {
             On location — enterprise AI training with AMD
           </figcaption>
         </motion.figure>
-      </div>
-
-      <div className="max-w-[1140px] mx-auto px-6 mb-12 md:mb-16">
         <motion.figure
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7 }}
           aria-labelledby="hcma-film-title"
+          className="min-w-0"
         >
-          <div className="flex items-center gap-3 mb-4">
-            <span className="inline-block h-px w-8 bg-accent" />
+          <div className="flex items-center gap-3 mb-4 md:min-h-10">
+            <span className="inline-block h-px w-8 shrink-0 bg-accent" />
             <span className="text-[10px] md:text-[11px] font-medium uppercase tracking-[0.28em] text-accent">
               {t("pastClasses.hcma.featured")}
             </span>
