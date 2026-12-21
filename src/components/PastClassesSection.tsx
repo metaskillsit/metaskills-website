@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { useState, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
+import hcmaVideo from "@/assets/hcma-national-leadership.mp4.asset.json";
+import hcmaPoster from "@/assets/hcma-national-leadership-poster.jpg.asset.json";
 
 const FEATURED_VIDEO_SRC = "/media/msi-amd-video.mp4";
 
@@ -290,6 +292,45 @@ const PastClassesSection = () => {
           </div>
           <figcaption className="mt-3 text-xs uppercase tracking-[0.2em] text-muted-foreground">
             On location — enterprise AI training with AMD
+          </figcaption>
+        </motion.figure>
+      </div>
+
+      <div className="max-w-[1140px] mx-auto px-6 mb-12 md:mb-16">
+        <motion.figure
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7 }}
+          aria-labelledby="hcma-film-title"
+        >
+          <div className="flex items-center gap-3 mb-4">
+            <span className="inline-block h-px w-8 bg-accent" />
+            <span className="text-[10px] md:text-[11px] font-medium uppercase tracking-[0.28em] text-accent">
+              {t("pastClasses.hcma.featured")}
+            </span>
+          </div>
+          <div className="relative overflow-hidden rounded-sm border border-border/60 shadow-xl bg-black aspect-video">
+            <video
+              src={hcmaVideo.url}
+              poster={hcmaPoster.url}
+              aria-label={t("pastClasses.hcma.title")}
+              controls
+              playsInline
+              preload="none"
+              className="h-full w-full object-contain"
+            />
+          </div>
+          <figcaption className="mt-5">
+            <h3 id="hcma-film-title" className="font-display text-xl md:text-2xl text-foreground mb-3">
+              {t("pastClasses.hcma.title")}
+            </h3>
+            <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-3">
+              {t("pastClasses.hcma.description")}
+            </p>
+            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              {t("pastClasses.hcma.location")}
+            </p>
           </figcaption>
         </motion.figure>
       </div>
