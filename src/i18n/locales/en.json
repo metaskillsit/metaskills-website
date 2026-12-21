@@ -264,6 +264,11 @@
     "heroSubtitle": "World-class facilities designed for hands-on, immersive learning experiences."
   },
   "pastClasses": {
+    "amd": {
+      "title": "Enterprise AI Training with AMD",
+      "description": "MetaSkills × AMD at the AI Student Developer Conference 2026, bringing enterprise AI training to a platform connecting students and industry leaders. Under the theme “AI in Action: Co-Creating Intelligent Futures”, the conference explored human–machine teaming, AI for Good and responsible AI deployment.",
+      "location": "On location — Marina Bay Sands Expo & Convention Centre, Singapore"
+    },
     "hcma": {
       "featured": "Featured Film — METASKILLS × VIETCHAM SINGAPORE",
       "title": "AI and National Leadership",

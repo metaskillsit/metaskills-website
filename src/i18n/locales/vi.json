@@ -289,6 +289,11 @@
     "heroSubtitle": "Cơ sở vật chất đẳng cấp thế giới được thiết kế cho trải nghiệm học tập thực hành, nhập vai."
   },
   "pastClasses": {
+    "amd": {
+      "title": "Đào tạo AI Doanh nghiệp cùng AMD",
+      "description": "MetaSkills × AMD tại Hội nghị Nhà phát triển AI Sinh viên 2026, mang đào tạo AI doanh nghiệp đến một nền tảng kết nối sinh viên và lãnh đạo ngành. Với chủ đề “AI trong Hành động: Cùng Kiến tạo Tương lai Thông minh”, hội nghị khám phá sự hợp tác giữa con người và máy móc, AI vì lợi ích cộng đồng và triển khai AI có trách nhiệm.",
+      "location": "Địa điểm — Trung tâm Hội nghị & Triển lãm Marina Bay Sands, Singapore"
+    },
     "hcma": {
       "featured": "Phim nổi bật — METASKILLS × VIETCHAM SINGAPORE",
       "title": "AI và Lãnh đạo Quốc gia",

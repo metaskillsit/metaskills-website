@@ -289,6 +289,11 @@
     "heroSubtitle": "为沉浸式动手学习体验而设计的世界级设施。"
   },
   "pastClasses": {
+    "amd": {
+      "title": "与AMD携手开展企业AI培训",
+      "description": "MetaSkills × AMD亮相2026年AI学生开发者大会，在连接学生与行业领袖的平台上开展企业AI培训。大会以“AI在行动：共创智能未来”为主题，探讨人机协作、AI向善与负责任的AI部署。",
+      "location": "活动地点 — 新加坡滨海湾金沙会展中心"
+    },
     "hcma": {
       "featured": "精选影片 — METASKILLS × VIETCHAM SINGAPORE",
       "title": "人工智能与国家领导力",

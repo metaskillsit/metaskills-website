@@ -300,8 +300,16 @@ const PastClassesSection = () => {
               {muted ? <VolumeX className="w-[18px] h-[18px]" /> : <Volume2 className="w-[18px] h-[18px]" />}
             </button>
           </div>
-          <figcaption className="mt-3 text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            On location — enterprise AI training with AMD
+          <figcaption className="mt-5">
+            <h3 className="font-display text-xl md:text-2xl text-foreground mb-3">
+              {t("pastClasses.amd.title")}
+            </h3>
+            <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-3">
+              {t("pastClasses.amd.description")}
+            </p>
+            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              {t("pastClasses.amd.location")}
+            </p>
           </figcaption>
         </motion.figure>
         <motion.figure
