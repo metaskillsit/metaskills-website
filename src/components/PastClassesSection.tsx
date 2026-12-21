@@ -4,6 +4,11 @@ import { useTranslation } from "react-i18next";
 import { ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
 import hcmaVideo from "@/assets/hcma-national-leadership.mp4.asset.json";
 import hcmaPoster from "@/assets/hcma-national-leadership-poster.jpg.asset.json";
+import hcmaPhoto1 from "@/assets/hcma-training-1.jpg.asset.json";
+import hcmaPhoto2 from "@/assets/hcma-training-2.jpg.asset.json";
+import hcmaPhoto3 from "@/assets/hcma-training-3.jpg.asset.json";
+import hcmaPhoto4 from "@/assets/hcma-training-4.jpg.asset.json";
+import hcmaPhoto5 from "@/assets/hcma-training-5.jpg.asset.json";
 
 const FEATURED_VIDEO_SRC = "/media/msi-amd-video.mp4";
 
@@ -70,6 +75,11 @@ import pastClass56 from "@/assets/past-class-56.jpg";
 import pastClass53 from "@/assets/past-class-53.jpg";
 
 const photos = [
+  { src: hcmaPhoto1.url, caption: "METASKILLS × VIETCHAM SINGAPORE — HCMA AI and National Leadership: Classroom Session" },
+  { src: hcmaPhoto2.url, caption: "METASKILLS × VIETCHAM SINGAPORE — HCMA AI and National Leadership: Participant Dialogue" },
+  { src: hcmaPhoto3.url, caption: "METASKILLS × VIETCHAM SINGAPORE — HCMA AI and National Leadership: Speaker Discussion" },
+  { src: hcmaPhoto4.url, caption: "METASKILLS × VIETCHAM SINGAPORE — HCMA AI and National Leadership: Training Materials" },
+  { src: hcmaPhoto5.url, caption: "METASKILLS × VIETCHAM SINGAPORE — HCMA AI and National Leadership: Group Discussion" },
   { src: pastClass75, caption: "Corporate AI Training — Classroom Session 2026" },
   { src: pastClass74, caption: "AI Compute Economics — Studio Lab Session" },
   { src: pastClass73, caption: "AI-Native Prototyping — Developer Workshop" },
