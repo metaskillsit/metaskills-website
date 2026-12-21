@@ -47,3 +47,4 @@
 - [ ] Cloud+: publish case-study deliverables, proposed extra inclusions and training technologies once the training team confirms them.
 
 - [x] Move the Activity Lab link from Live Labs to Programmes on desktop/mobile and verify the existing destination; keep unpublished.
+- [x] Add a separate certification status link under Programmes at /certifications/verify, embed the supplied portal and verify desktop/mobile navigation and portal display; keep unpublished.

@@ -66,7 +66,10 @@ const Navbar = () => {
     },
     {
       label: t("nav.programmes"),
-      items: [{ label: t("liveLabs.financeLiteracy.title"), href: "/metaskills-activity-studio" }],
+      items: [
+        { label: t("liveLabs.financeLiteracy.title"), href: "/metaskills-activity-studio" },
+        { label: t("nav.certificationStatus"), href: "/certifications/verify" },
+      ],
       categories: [
         {
           label: "AI Stack Masterclasses",
@@ -351,7 +354,7 @@ const Navbar = () => {
                   onClick={() => setProgrammesOpen(!programmesOpen)}
                   aria-expanded={programmesOpen}
                   className={`flex items-center gap-1 text-[13px] font-medium tracking-wide transition-colors ${
-                    location.pathname === "/programmes" || location.pathname === "/metaskills-activity-studio"
+                    location.pathname === "/programmes" || location.pathname === "/metaskills-activity-studio" || location.pathname === "/certifications/verify"
                       ? "text-primary"
                       : "text-foreground/70 hover:text-primary"
                   }`}
@@ -364,6 +367,7 @@ const Navbar = () => {
                     {[
                       { label: t("nav.allProgrammes"), href: "/programmes" },
                       { label: t("liveLabs.financeLiteracy.title"), href: "/metaskills-activity-studio" },
+                      { label: t("nav.certificationStatus"), href: "/certifications/verify" },
                     ].map((link) => (
                       <Link
                         key={link.href}

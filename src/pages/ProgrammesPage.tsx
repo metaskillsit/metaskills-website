@@ -379,10 +379,16 @@ const ProgrammesPage = () => {
           </div>
         </section>
 
-        <div className="max-w-[1140px] mx-auto px-6 py-6 flex justify-end">
+        <div className="max-w-[1140px] mx-auto px-6 py-6 flex flex-wrap gap-3 justify-end">
           <Button asChild variant="outline">
             <Link to="/metaskills-activity-studio">
               {t("liveLabs.financeLiteracy.title")}
+              <ArrowUpRight className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link to="/certifications/verify">
+              {t("nav.certificationStatus")}
               <ArrowUpRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>

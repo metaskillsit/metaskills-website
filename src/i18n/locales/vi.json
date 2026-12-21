@@ -21,12 +21,18 @@
     "learningSpaces": "Liên hệ",
     "contact": "Liên hệ",
     "allProgrammes": "Tất cả chương trình",
+    "certificationStatus": "Kiểm tra trạng thái chứng nhận",
     "howToApply": "Cách đăng ký",
     "courseFeesAndFunding": "Học phí & Tài trợ",
     "enquireNow": "Liên hệ ngay",
     "msiLiveLabs": "Live Labs",
     "agenticAIGovernance": "Hệ thống Quản trị AI Tự chủ",
     "aiStackTraining": "Đào tạo AI Stack"
+  },
+  "certificationVerify": {
+    "description": "Kiểm tra trạng thái chứng nhận của bạn qua cổng học viên bên dưới.",
+    "openPortal": "Mở trong tab mới",
+    "frameTitle": "Xác minh chứng nhận Metaskills"
   },
   "hero": {
     "title": "Viện AI cho Châu Á",

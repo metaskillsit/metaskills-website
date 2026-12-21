@@ -21,12 +21,18 @@
     "learningSpaces": "联系我们",
     "contact": "联系我们",
     "allProgrammes": "所有课程",
+    "certificationStatus": "查询认证状态",
     "howToApply": "如何申请",
     "courseFeesAndFunding": "学费与资助",
     "enquireNow": "立即咨询",
     "msiLiveLabs": "Live Labs",
     "agenticAIGovernance": "智能代理AI治理系统",
     "aiStackTraining": "AI技术栈培训"
+  },
+  "certificationVerify": {
+    "description": "通过下方学生平台查询您的认证状态。",
+    "openPortal": "在新标签页中打开",
+    "frameTitle": "Metaskills 认证查询"
   },
   "hero": {
     "title": "亚洲人工智能学院",

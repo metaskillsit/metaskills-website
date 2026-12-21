@@ -21,12 +21,18 @@
     "learningSpaces": "Contact Us",
     "contact": "Contact Us",
     "allProgrammes": "All Programmes",
+    "certificationStatus": "Check Certification Status",
     "howToApply": "How to Apply",
     "courseFeesAndFunding": "Course Fees & Funding",
     "enquireNow": "Enquire Now",
     "msiLiveLabs": "Live Labs",
     "agenticAIGovernance": "Agentic AI Governance System",
     "aiStackTraining": "AI Stack Training"
+  },
+  "certificationVerify": {
+    "description": "Check your certification status using the student portal below.",
+    "openPortal": "Open in a new tab",
+    "frameTitle": "Metaskills Certification Verification"
   },
   "hero": {
     "title": "The AI Institute for Asia",
