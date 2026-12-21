@@ -6,7 +6,6 @@ import {
   MessageSquare,
   Video,
   Music,
-  Wallet,
   Shield,
   ArrowRight,
   FlaskConical,
@@ -61,18 +60,7 @@ const LiveLabsPage = () => {
         },
       ],
     },
-    {
-      category: t("liveLabs.activityStudio"),
-      icon: Wallet,
-      items: [
-        {
-          title: t("liveLabs.financeLiteracy.title"),
-          desc: t("liveLabs.financeLiteracy.desc"),
-          href: "/metaskills-activity-studio",
-          icon: Wallet,
-        },
-      ],
-    },
+
   ];
 
 

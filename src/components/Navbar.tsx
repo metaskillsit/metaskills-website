@@ -41,11 +41,13 @@ const Navbar = () => {
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
   const [langOpen, setLangOpen] = useState(false);
   const [labsOpen, setLabsOpen] = useState(false);
+  const [programmesOpen, setProgrammesOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   
   
 
   const labsRef = useRef<HTMLDivElement>(null);
+  const programmesRef = useRef<HTMLDivElement>(null);
   const contactRef = useRef<HTMLDivElement>(null);
   
   const langRef = useRef<HTMLDivElement>(null);
@@ -64,6 +66,7 @@ const Navbar = () => {
     },
     {
       label: t("nav.programmes"),
+      items: [{ label: t("liveLabs.financeLiteracy.title"), href: "/metaskills-activity-studio" }],
       categories: [
         {
           label: "AI Stack Masterclasses",
@@ -252,13 +255,6 @@ const Navbar = () => {
             { label: "AI Song Generation Studio", href: "/ai-song-studio" },
           ],
         },
-        {
-          label: t("liveLabs.activityStudio"),
-          href: "/live-labs",
-          subItems: [
-            { label: "Metaskills Activity Studio", href: "/metaskills-activity-studio" },
-          ],
-        },
       ],
     },
   ];
@@ -283,6 +279,9 @@ const Navbar = () => {
         langRefMobile.current && !langRefMobile.current.contains(e.target as Node)
       ) {
         setLangOpen(false);
+      }
+      if (programmesRef.current && !programmesRef.current.contains(e.target as Node)) {
+        setProgrammesOpen(false);
       }
       if (labsRef.current && !labsRef.current.contains(e.target as Node)) {
         setLabsOpen(false);
@@ -346,7 +345,43 @@ const Navbar = () => {
           </div>
 
           <div className="hidden lg:flex items-center gap-7">
-            {topNavItems.map((item) => (
+            {topNavItems.map((item) => item.href === "/programmes" ? (
+              <div key={item.href} ref={programmesRef} className="relative">
+                <button
+                  onClick={() => setProgrammesOpen(!programmesOpen)}
+                  aria-expanded={programmesOpen}
+                  className={`flex items-center gap-1 text-[13px] font-medium tracking-wide transition-colors ${
+                    location.pathname === "/programmes" || location.pathname === "/metaskills-activity-studio"
+                      ? "text-primary"
+                      : "text-foreground/70 hover:text-primary"
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <ChevronDown size={14} />
+                </button>
+                {programmesOpen && (
+                  <div className="absolute top-full left-0 mt-2 bg-card border border-border rounded-lg shadow-xl overflow-hidden min-w-[280px] animate-in fade-in slide-in-from-top-2 duration-200 z-50">
+                    {[
+                      { label: t("nav.allProgrammes"), href: "/programmes" },
+                      { label: t("liveLabs.financeLiteracy.title"), href: "/metaskills-activity-studio" },
+                    ].map((link) => (
+                      <Link
+                        key={link.href}
+                        to={link.href}
+                        onClick={() => setProgrammesOpen(false)}
+                        className={`block px-4 py-2.5 text-sm transition-colors ${
+                          location.pathname === link.href
+                            ? "bg-primary/10 text-primary font-medium"
+                            : "text-foreground/80 hover:bg-muted hover:text-primary"
+                        }`}
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
               <Link
                 key={item.label}
                 to={item.href}
@@ -363,7 +398,7 @@ const Navbar = () => {
               <button
                 onClick={() => setLabsOpen(!labsOpen)}
                 className={`flex items-center gap-1 text-[13px] font-medium tracking-wide transition-colors ${
-                  ["/live-labs", "/agentic-ai-governance", "/ai-video-studio", "/llm-playground", "/ai-song-studio", "/metaskills-activity-studio"].includes(location.pathname)
+                  ["/live-labs", "/agentic-ai-governance", "/ai-video-studio", "/llm-playground", "/ai-song-studio"].includes(location.pathname)
                     ? "text-primary"
                     : "text-foreground/70 hover:text-primary"
                 }`}
@@ -437,20 +472,7 @@ const Navbar = () => {
                     AI Song Generation Studio
                   </Link>
 
-                  <div className="border-t border-border px-4 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    {t("liveLabs.activityStudio")}
-                  </div>
-                  <Link
-                    to="/metaskills-activity-studio"
-                    onClick={() => setLabsOpen(false)}
-                    className={`block px-4 py-2.5 text-sm transition-colors ${
-                      location.pathname === "/metaskills-activity-studio"
-                        ? "bg-primary/10 text-primary font-medium"
-                        : "text-foreground/80 hover:bg-muted hover:text-primary"
-                    }`}
-                  >
-                    Metaskills Activity Studio
-                  </Link>
+
 
                 </div>
               )}

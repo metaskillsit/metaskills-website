@@ -379,6 +379,15 @@ const ProgrammesPage = () => {
           </div>
         </section>
 
+        <div className="max-w-[1140px] mx-auto px-6 py-6 flex justify-end">
+          <Button asChild variant="outline">
+            <Link to="/metaskills-activity-studio">
+              {t("liveLabs.financeLiteracy.title")}
+              <ArrowUpRight className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
+
         {/* STICKY TRACK BAR */}
         <div className="sticky top-[64px] md:top-[80px] z-30 bg-background/95 backdrop-blur-md border-b border-border">
           <div className="max-w-[1140px] mx-auto px-4 md:px-6">

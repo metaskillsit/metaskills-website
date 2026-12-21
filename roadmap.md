@@ -45,3 +45,5 @@
 - [x] Add CompTIA Cloud+ Certification Preparation under Cloud, DevOps & AI Stack with listings, menu, banner, curriculum, agenda, case study and exam facts.
 - [x] Cloud+: add supplied fee package, voucher terms, participant requirements and FAQs.
 - [ ] Cloud+: publish case-study deliverables, proposed extra inclusions and training technologies once the training team confirms them.
+
+- [x] Move the Activity Lab link from Live Labs to Programmes on desktop/mobile and verify the existing destination; keep unpublished.
