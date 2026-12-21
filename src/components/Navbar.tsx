@@ -62,7 +62,6 @@ const Navbar = () => {
       label: t("nav.msiLiveLabs"),
       href: "/live-labs",
       subItems: [
-        { label: t("liveLabs.overview"), href: "/live-labs" },
         { label: t("nav.agenticAIGovernance"), href: "/agentic-ai-governance" },
         { label: "LLM Playground (OpenWeights)", href: "/llm-playground" },
         { label: "AI Media Studio (OpenWeights)", href: "/ai-video-studio" },
