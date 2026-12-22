@@ -240,6 +240,215 @@
 }
 
 @layer components {
+  /* Navigation polish only: labels, destinations and hierarchy stay unchanged. */
+  .professional-nav {
+    box-shadow: 0 4px 20px hsl(var(--foreground) / 0.035);
+  }
+
+  .professional-nav button,
+  .professional-mobile-nav button,
+  .professional-mobile-nav a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .professional-nav button:focus-visible,
+  .professional-nav a:focus-visible,
+  .professional-mobile-nav button:focus-visible,
+  .professional-mobile-nav a:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+
+  .professional-nav > div > .hidden > a,
+  .professional-nav > div > .hidden > div > button {
+    position: relative;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    color: hsl(var(--foreground) / 0.8);
+    white-space: nowrap;
+  }
+
+  .professional-nav > div > .hidden > a::after,
+  .professional-nav > div > .hidden > div > button::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: hsl(var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease;
+  }
+
+  .professional-nav > div > .hidden > a:hover::after,
+  .professional-nav > div > .hidden > a.text-primary::after,
+  .professional-nav > div > .hidden > div > button:hover::after,
+  .professional-nav > div > .hidden > div > button[aria-expanded="true"]::after {
+    transform: scaleX(1);
+  }
+
+  .professional-nav .nav-panel {
+    min-width: 320px;
+    padding: 10px;
+    margin-top: 14px;
+    border-radius: 4px;
+    border-top: 2px solid hsl(var(--gold));
+    background: hsl(var(--popover));
+    color: hsl(var(--popover-foreground));
+    box-shadow: 0 18px 48px -12px hsl(var(--foreground) / 0.18);
+  }
+
+  .professional-nav .nav-panel > a {
+    padding-top: 13px;
+    padding-bottom: 13px;
+    border-radius: 2px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .professional-nav .nav-panel > a:hover {
+    background: hsl(var(--secondary));
+  }
+
+  .professional-nav .nav-panel > div.border-t {
+    margin-top: 8px;
+    padding-top: 16px;
+    padding-bottom: 12px;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+  }
+
+  .professional-nav .relative > div:not(.nav-panel) {
+    border-radius: 4px;
+    box-shadow: 0 12px 32px -8px hsl(var(--foreground) / 0.16);
+  }
+
+  .professional-nav .lg\:hidden > button {
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
+    border: 1px solid hsl(var(--border));
+    border-radius: 4px;
+  }
+
+  .professional-nav button.lg\:hidden {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    border: 1px solid hsl(var(--border));
+    border-radius: 4px;
+  }
+
+  .professional-mobile-nav {
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .professional-mobile-nav > div:first-child {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: hsl(var(--card) / 0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid hsl(var(--gold) / 0.55);
+  }
+
+  .professional-mobile-nav > div:first-child button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid hsl(var(--border));
+    border-radius: 4px;
+  }
+
+  .professional-mobile-nav > div:nth-child(2) {
+    padding: 28px 20px;
+  }
+
+  .professional-mobile-nav h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: hsl(var(--muted-foreground));
+    font-size: 10px;
+    letter-spacing: 0.18em;
+  }
+
+  .professional-mobile-nav h3::before {
+    content: '';
+    width: 18px;
+    height: 1px;
+    flex-shrink: 0;
+    background: hsl(var(--gold));
+  }
+
+  .professional-mobile-nav li > a,
+  .professional-mobile-nav li > button {
+    min-height: 48px;
+    border-radius: 3px;
+    line-height: 1.6;
+  }
+
+  .professional-mobile-nav li > button {
+    gap: 12px;
+    color: hsl(var(--foreground) / 0.85);
+  }
+
+  .professional-mobile-nav li > button[aria-expanded="true"] {
+    background: hsl(var(--secondary));
+    box-shadow: inset 2px 0 hsl(var(--gold));
+    color: hsl(var(--foreground));
+  }
+
+  .professional-mobile-nav li > a > svg {
+    opacity: 0.5;
+    flex-shrink: 0;
+  }
+
+  .professional-mobile-nav li > button svg {
+    flex-shrink: 0;
+  }
+
+  .professional-mobile-nav li > ul {
+    margin: 6px 0 12px 12px;
+    border-left: 1px solid hsl(var(--gold) / 0.35);
+    background: hsl(var(--muted) / 0.5);
+  }
+
+  .professional-mobile-nav li > ul a {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    color: hsl(var(--foreground) / 0.75);
+  }
+
+  .professional-mobile-nav > div:last-child {
+    background: hsl(var(--secondary) / 0.5);
+  }
+
+  .professional-mobile-nav > div:last-child a {
+    min-height: 44px;
+  }
+
+  @media (min-width: 1024px) {
+    .professional-nav button.lg\:hidden {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .professional-nav *,
+    .professional-mobile-nav * {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+
   .section-padding {
     @apply px-6 py-16 md:px-12 lg:px-20 lg:py-24;
   }

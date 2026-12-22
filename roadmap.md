@@ -50,3 +50,5 @@
 - [x] Add a separate certification status link under Programmes at /certifications/verify, embed the supplied portal and verify desktop/mobile navigation and portal display; keep unpublished.
 
 - [x] Move Activity Studio, certification checking and Live Labs into Services on desktop and mobile; verified all seven link destinations, navigation and translated Services labels; keep unpublished.
+
+- [x] Polish desktop and mobile navigation visually without changing labels, order, grouping or destinations; verified touch targets, translated layouts and existing links.

@@ -3,7 +3,7 @@ import { kubernetesCoachingCourses } from "@/data/coursesKubernetes";
 import { oscpCourse } from "@/data/coursesOffSec";
 import { quantumCourse, quantumTrack, localizeQuantumCourse } from "@/data/coursesQuantum";
 import { useState, useRef, useEffect } from "react";
-import { Menu, X, ChevronRight, ChevronDown, Globe } from "lucide-react";
+import { Menu, X, ChevronRight, ChevronDown, Globe, Mail } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -289,7 +289,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-md border-b border-border transition-colors duration-500">
+      <nav className="professional-nav fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-md border-b border-border transition-colors duration-500">
         <div className="max-w-[1140px] mx-auto px-6 flex items-center justify-between h-20 md:h-[90px]">
           <div className="flex items-center gap-4">
             <button
@@ -361,7 +361,7 @@ const Navbar = () => {
                 <ChevronDown size={14} />
               </button>
               {servicesOpen && (
-                <div id="services-menu" className="absolute top-full left-0 mt-2 bg-card border border-border rounded-lg shadow-xl overflow-hidden min-w-[280px] animate-in fade-in slide-in-from-top-2 duration-200 z-50">
+                <div id="services-menu" className="nav-panel absolute top-full left-0 mt-2 bg-card border border-border rounded-lg shadow-xl overflow-hidden min-w-[280px] animate-in fade-in slide-in-from-top-2 duration-200 z-50">
                   {servicesGroup.items!.map(item => (
                     <Link key={item.href} to={item.href} onClick={() => setServicesOpen(false)}
                       className={`block px-4 py-2.5 text-sm transition-colors ${location.pathname === item.href ? "bg-primary/10 text-primary font-medium" : "text-foreground/80 hover:bg-muted hover:text-primary"}`}>
@@ -395,7 +395,7 @@ const Navbar = () => {
                 <ChevronDown size={14} />
               </button>
               {contactOpen && (
-                <div className="absolute top-full left-0 mt-2 bg-card border border-border rounded-lg shadow-xl overflow-hidden min-w-[280px] animate-in fade-in slide-in-from-top-2 duration-200 z-50">
+                <div className="nav-panel absolute top-full left-0 mt-2 bg-card border border-border rounded-lg shadow-xl overflow-hidden min-w-[280px] animate-in fade-in slide-in-from-top-2 duration-200 z-50">
                   <Link
                     to="/locations"
                     onClick={() => setContactOpen(false)}
@@ -439,14 +439,14 @@ const Navbar = () => {
                 rel="noopener noreferrer"
                       className="flex items-center gap-2 text-sm text-foreground/80 hover:text-primary transition-colors mb-1.5"
                     >
-                      <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                      <WhatsAppIcon className="w-4 h-4 text-accent" />
                       <span>{t("contact.whatsappUs", "WhatsApp Us")}</span>
                     </a>
                     <a
                       href="mailto:admissions@metaskills.sg"
                       className="flex items-center gap-2 text-sm text-foreground/80 hover:text-primary transition-colors"
                     >
-                      <span className="text-base">✉️</span>
+                      <Mail className="w-4 h-4 text-accent" aria-hidden="true" />
                       <span>{t("contact.admissionsEmail", "admissions@metaskills.sg")}</span>
                     </a>
                   </div>
@@ -494,7 +494,7 @@ const Navbar = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-40 bg-black/40"
+              className="fixed inset-0 z-40 bg-foreground/40 backdrop-blur-sm"
               onClick={() => setMenuOpen(false)}
             />
             <motion.div
@@ -502,13 +502,13 @@ const Navbar = () => {
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "tween", duration: 0.3 }}
-              className="fixed top-0 left-0 bottom-0 z-50 w-full max-w-md bg-card shadow-2xl overflow-y-auto"
+              className="professional-mobile-nav fixed top-0 left-0 bottom-0 z-50 w-full max-w-md bg-card shadow-2xl overflow-y-auto"
             >
               <div className="flex items-center justify-between px-6 h-20 md:h-[90px] border-b border-border">
                 <Link to="/" onClick={() => setMenuOpen(false)}>
                   <img src={logo} alt="Metaskills Institute" className="h-12 w-auto object-contain" />
                 </Link>
-                <button onClick={() => setMenuOpen(false)} className="text-foreground hover:text-primary transition-colors">
+                <button onClick={() => setMenuOpen(false)} aria-label="Close menu" className="text-foreground hover:text-primary transition-colors">
                   <X size={22} />
                 </button>
               </div>
@@ -637,14 +637,14 @@ const Navbar = () => {
                 rel="noopener noreferrer"
                     className="flex items-center gap-2 text-sm text-foreground/80 hover:text-primary transition-colors"
                   >
-                    <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                    <WhatsAppIcon className="w-4 h-4 text-accent" />
                     <span>{t("contact.whatsappUs", "WhatsApp Us")}</span>
                   </a>
                   <a
                     href="mailto:admissions@metaskills.sg"
                     className="flex items-center gap-2 text-sm text-foreground/80 hover:text-primary transition-colors"
                   >
-                    <span>✉️</span>
+                    <Mail className="w-4 h-4 text-accent" aria-hidden="true" />
                     <span>{t("contact.admissionsEmail", "admissions@metaskills.sg")}</span>
                   </a>
                 </div>
