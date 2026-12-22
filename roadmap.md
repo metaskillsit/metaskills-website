@@ -52,3 +52,5 @@
 - [x] Move Activity Studio, certification checking and Live Labs into Services on desktop and mobile; verified all seven link destinations, navigation and translated Services labels; keep unpublished.
 
 - [x] Polish desktop and mobile navigation visually without changing labels, order, grouping or destinations; verified touch targets, translated layouts and existing links.
+
+- [x] Add Virtual City under Live Labs at /mskicity; verified desktop welcome screen, mobile embedded controls, wrapper reload and desktop/mobile links. Full City guest/sign-in sessions were not verified; keep unpublished.

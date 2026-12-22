@@ -66,6 +66,7 @@ const Navbar = () => {
         { label: "LLM Playground (OpenWeights)", href: "/llm-playground" },
         { label: "AI Media Studio (OpenWeights)", href: "/ai-video-studio" },
         { label: "AI Song Generation Studio", href: "/ai-song-studio" },
+        { label: t("nav.virtualCity"), href: "/mskicity" },
       ],
     }],
   };
