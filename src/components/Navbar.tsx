@@ -3,7 +3,7 @@ import { kubernetesCoachingCourses } from "@/data/coursesKubernetes";
 import { oscpCourse } from "@/data/coursesOffSec";
 import { quantumCourse, quantumTrack, localizeQuantumCourse } from "@/data/coursesQuantum";
 import { useState, useRef, useEffect } from "react";
-import { Menu, X, ChevronRight, ChevronDown, Globe, Mail, PanelsTopLeft, BadgeCheck, ShieldCheck, MessageSquare, Music, Building2, type LucideIcon } from "lucide-react";
+import { Menu, X, ChevronRight, ChevronDown, Globe, Mail, MapPin, ClipboardList, Wallet, PanelsTopLeft, BadgeCheck, ShieldCheck, MessageSquare, Music, Building2, type LucideIcon } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -245,9 +245,9 @@ const Navbar = () => {
     {
       label: t("nav.contact", "Contact Us"),
       items: [
-        { label: t("nav.learningSpaces"), href: "/locations" },
-        { label: t("nav.howToApply"), href: "/admissions" },
-        { label: t("nav.courseFeesAndFunding"), href: "/admissions#fees" },
+        { label: t("nav.learningSpaces"), href: "/locations", icon: MapPin },
+        { label: t("nav.howToApply"), href: "/admissions", icon: ClipboardList },
+        { label: t("nav.courseFeesAndFunding"), href: "/admissions#fees", icon: Wallet },
       ],
     },
     servicesGroup,
@@ -412,7 +412,10 @@ const Navbar = () => {
                         : "text-foreground/80 hover:bg-muted hover:text-primary"
                     }`}
                   >
-                    {t("nav.contact", "Contact Us")}
+                    <span className="flex items-center gap-3">
+                      <MapPin size={17} strokeWidth={1.7} className="shrink-0 text-muted-foreground" aria-hidden="true" />
+                      <span>{t("nav.contact", "Contact Us")}</span>
+                    </span>
                   </Link>
                   <Link
                     to="/admissions"
@@ -423,7 +426,10 @@ const Navbar = () => {
                         : "text-foreground/80 hover:bg-muted hover:text-primary"
                     }`}
                   >
-                    {t("nav.howToApply")}
+                    <span className="flex items-center gap-3">
+                      <ClipboardList size={17} strokeWidth={1.7} className="shrink-0 text-muted-foreground" aria-hidden="true" />
+                      <span>{t("nav.howToApply")}</span>
+                    </span>
                   </Link>
                   <Link
                     to="/admissions#fees"
@@ -434,7 +440,10 @@ const Navbar = () => {
                         : "text-foreground/80 hover:bg-muted hover:text-primary"
                     }`}
                   >
-                    {t("nav.courseFeesAndFunding")}
+                    <span className="flex items-center gap-3">
+                      <Wallet size={17} strokeWidth={1.7} className="shrink-0 text-muted-foreground" aria-hidden="true" />
+                      <span>{t("nav.courseFeesAndFunding")}</span>
+                    </span>
                   </Link>
                   <div className="border-t border-border px-4 py-3 bg-muted/30">
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-2">
