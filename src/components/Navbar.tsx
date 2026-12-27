@@ -3,7 +3,7 @@ import { kubernetesCoachingCourses } from "@/data/coursesKubernetes";
 import { oscpCourse } from "@/data/coursesOffSec";
 import { quantumCourse, quantumTrack, localizeQuantumCourse } from "@/data/coursesQuantum";
 import { useState, useRef, useEffect } from "react";
-import { Menu, X, ChevronRight, ChevronDown, Globe, Mail } from "lucide-react";
+import { Menu, X, ChevronRight, ChevronDown, Globe, Mail, PanelsTopLeft, BadgeCheck, ShieldCheck, MessageSquare, Music, Building2, type LucideIcon } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -13,6 +13,7 @@ import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 interface NavItem {
   label: string;
   href: string;
+  icon?: LucideIcon;
   isSubItem?: boolean;
   unclickable?: boolean;
 }
@@ -55,18 +56,17 @@ const Navbar = () => {
   const servicesGroup: NavGroup = {
     label: t("nav.services"),
     items: [
-      { label: t("liveLabs.financeLiteracy.title"), href: "/metaskills-activity-studio" },
-      { label: t("nav.certificationStatus"), href: "/certifications/verify" },
+      { label: t("liveLabs.financeLiteracy.title"), href: "/metaskills-activity-studio", icon: PanelsTopLeft },
+      { label: t("nav.certificationStatus"), href: "/certifications/verify", icon: BadgeCheck },
     ],
     categories: [{
       label: t("nav.msiLiveLabs"),
       href: "/live-labs",
       subItems: [
-        { label: t("nav.agenticAIGovernance"), href: "/agentic-ai-governance" },
-        { label: "LLM Playground (OpenWeights)", href: "/llm-playground" },
-        { label: "AI Media Studio (OpenWeights)", href: "/ai-video-studio" },
-        { label: "AI Song Generation Studio", href: "/ai-song-studio" },
-        { label: t("nav.virtualCity"), href: "/mskicity" },
+        { label: t("nav.agenticAIGovernance"), href: "/agentic-ai-governance", icon: ShieldCheck },
+        { label: "LLM Playground (OpenWeights)", href: "/llm-playground", icon: MessageSquare },
+        { label: "AI Song Generation Studio", href: "/ai-song-studio", icon: Music },
+        { label: t("nav.virtualCity"), href: "/mskicity", icon: Building2 },
       ],
     }],
   };
@@ -366,7 +366,10 @@ const Navbar = () => {
                   {servicesGroup.items!.map(item => (
                     <Link key={item.href} to={item.href} onClick={() => setServicesOpen(false)}
                       className={`block px-4 py-2.5 text-sm transition-colors ${location.pathname === item.href ? "bg-primary/10 text-primary font-medium" : "text-foreground/80 hover:bg-muted hover:text-primary"}`}>
-                      {item.label}
+                      <span className="flex items-center gap-3">
+                        {item.icon && <item.icon size={17} strokeWidth={1.7} className="shrink-0 text-muted-foreground" aria-hidden="true" />}
+                        <span>{item.label}</span>
+                      </span>
                     </Link>
                   ))}
                   <div className="border-t border-border px-4 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -375,7 +378,10 @@ const Navbar = () => {
                   {servicesGroup.categories![0].subItems.map(item => (
                     <Link key={item.href} to={item.href} onClick={() => setServicesOpen(false)}
                       className={`block pl-6 pr-4 py-2.5 text-sm transition-colors ${location.pathname === item.href ? "bg-primary/10 text-primary font-medium" : "text-foreground/80 hover:bg-muted hover:text-primary"}`}>
-                      {item.label}
+                      <span className="flex items-center gap-3">
+                        {item.icon && <item.icon size={17} strokeWidth={1.7} className="shrink-0 text-muted-foreground" aria-hidden="true" />}
+                        <span>{item.label}</span>
+                      </span>
                     </Link>
                   ))}
                 </div>
@@ -534,7 +540,10 @@ const Navbar = () => {
                                   : "text-foreground/80 hover:bg-muted hover:text-primary"
                               }`}
                             >
-                              <span>{item.label}</span>
+                              <span className="flex items-center gap-3">
+                                {item.icon && <item.icon size={17} strokeWidth={1.7} className="shrink-0 text-muted-foreground" aria-hidden="true" />}
+                                <span>{item.label}</span>
+                              </span>
                               <ChevronRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity text-primary" />
                             </Link>
                           </li>
@@ -609,7 +618,10 @@ const Navbar = () => {
                                             }`}
                                           >
                                             <span className="font-mono text-[10px] tracking-widest shrink-0 pt-[3px] opacity-70">{numLabel}</span>
-                                            <span>{sub.label}</span>
+                                            <span className="flex items-start gap-3">
+                                              {sub.icon && <sub.icon size={17} strokeWidth={1.7} className="shrink-0 mt-0.5 text-muted-foreground" aria-hidden="true" />}
+                                              <span>{sub.label}</span>
+                                            </span>
                                           </Link>
                                         )}
                                       </li>
