@@ -43,6 +43,7 @@ const Navbar = () => {
   const [langOpen, setLangOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+  const [liveLabsOpen, setLiveLabsOpen] = useState(false);
   
   
 
@@ -351,7 +352,10 @@ const Navbar = () => {
             {/* Services dropdown */}
             <div ref={servicesRef} className="relative">
               <button
-                onClick={() => setServicesOpen(!servicesOpen)}
+                onClick={() => {
+                  setServicesOpen(!servicesOpen);
+                  setLiveLabsOpen(false);
+                }}
                 aria-expanded={servicesOpen}
                 aria-controls="services-menu"
                 className={`flex items-center gap-1 text-[13px] font-medium tracking-wide transition-colors ${
@@ -372,18 +376,35 @@ const Navbar = () => {
                       </span>
                     </Link>
                   ))}
-                  <div className="border-t border-border px-4 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    {t("nav.msiLiveLabs")}
+                  <div
+                    className="border-t border-border"
+                    onMouseEnter={() => setLiveLabsOpen(true)}
+                    onMouseLeave={() => setLiveLabsOpen(false)}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setLiveLabsOpen(!liveLabsOpen)}
+                      aria-expanded={liveLabsOpen}
+                      aria-controls="live-labs-links"
+                      className="w-full flex items-center justify-between px-4 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground hover:text-primary transition-colors"
+                    >
+                      <span>{t("nav.msiLiveLabs")}</span>
+                      <ChevronDown size={14} className={`transition-transform ${liveLabsOpen ? "rotate-180" : ""}`} />
+                    </button>
+                    {liveLabsOpen && (
+                      <div id="live-labs-links">
+                        {servicesGroup.categories![0].subItems.map(item => (
+                          <Link key={item.href} to={item.href} onClick={() => setServicesOpen(false)}
+                            className={`block pl-6 pr-4 py-2.5 text-sm transition-colors ${location.pathname === item.href ? "bg-primary/10 text-primary font-medium" : "text-foreground/80 hover:bg-muted hover:text-primary"}`}>
+                            <span className="flex items-center gap-3">
+                              {item.icon && <item.icon size={17} strokeWidth={1.7} className="shrink-0 text-muted-foreground" aria-hidden="true" />}
+                              <span>{item.label}</span>
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                  {servicesGroup.categories![0].subItems.map(item => (
-                    <Link key={item.href} to={item.href} onClick={() => setServicesOpen(false)}
-                      className={`block pl-6 pr-4 py-2.5 text-sm transition-colors ${location.pathname === item.href ? "bg-primary/10 text-primary font-medium" : "text-foreground/80 hover:bg-muted hover:text-primary"}`}>
-                      <span className="flex items-center gap-3">
-                        {item.icon && <item.icon size={17} strokeWidth={1.7} className="shrink-0 text-muted-foreground" aria-hidden="true" />}
-                        <span>{item.label}</span>
-                      </span>
-                    </Link>
-                  ))}
                 </div>
               )}
             </div>
