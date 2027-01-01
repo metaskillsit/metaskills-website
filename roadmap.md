@@ -54,3 +54,5 @@
 - [x] Polish desktop and mobile navigation visually without changing labels, order, grouping or destinations; verified touch targets, translated layouts and existing links.
 
 - [x] Add Virtual City under Live Labs at /mskicity; verified desktop welcome screen, mobile embedded controls, wrapper reload and desktop/mobile links. Full City guest/sign-in sessions were not verified; keep unpublished.
+
+- [x] Add CISSP Lab under Live Labs at /cissp; desktop/mobile links, icon, wrapper and reload verified. MentorWords permits public Metaskills domains only, so embedded content remains blocked in preview; keep unpublished.

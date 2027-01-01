@@ -27,6 +27,7 @@ import IntroToAIPage from "./pages/IntroToAIPage.tsx";
 import FinanceLiteracyPage from "./pages/FinanceLiteracyPage.tsx";
 import CertificationVerifyPage from "./pages/CertificationVerifyPage.tsx";
 import VirtualCityPage from "./pages/VirtualCityPage.tsx";
+import CisspLabPage from "./pages/CisspLabPage.tsx";
 import LiveLabsPage from "./pages/LiveLabsPage.tsx";
 import AIComputeEconomicsPage from "./pages/AIComputeEconomicsPage.tsx";
 import RedHatSubscriptionPage from "./pages/RedHatSubscriptionPage.tsx";
@@ -73,6 +74,7 @@ const AppContent = () => {
         <Route path="/metaskills-activity-studio" element={<FinanceLiteracyPage />} />
         <Route path="/certifications/verify" element={<CertificationVerifyPage />} />
         <Route path="/mskicity" element={<VirtualCityPage />} />
+        <Route path="/cissp" element={<CisspLabPage />} />
         <Route path="/live-labs" element={<LiveLabsPage />} />
         <Route path="/ai-native-prototyping-compute-constraints" element={<AIComputeEconomicsPage />} />
         <Route path="/programmes/cloud-devops-ai/red-hat-learning-subscription" element={<RedHatSubscriptionPage />} />

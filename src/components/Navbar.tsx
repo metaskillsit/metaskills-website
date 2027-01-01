@@ -68,6 +68,7 @@ const Navbar = () => {
         { label: "LLM Playground (OpenWeights)", href: "/llm-playground", icon: MessageSquare },
         { label: "AI Song Generation Studio", href: "/ai-song-studio", icon: Music },
         { label: t("nav.virtualCity"), href: "/mskicity", icon: Building2 },
+        { label: t("nav.cisspLab"), href: "/cissp", icon: ShieldCheck },
       ],
     }],
   };
