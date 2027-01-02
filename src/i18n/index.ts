@@ -19,7 +19,8 @@ i18n.use(LanguageDetector).use(initReactI18next).init({
   nonExplicitSupportedLngs: true,
   load: "languageOnly",
   fallbackLng: "en",
-  lng: localStorage.getItem("i18nextLng") || "en",
+  // Always start in English; visitors can switch languages manually.
+  lng: "en",
   interpolation: {
     escapeValue: false,
   },
